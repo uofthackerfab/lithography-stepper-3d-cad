@@ -38,19 +38,43 @@ Focus is one of the tighter constraints: a few micrometres of chip-height error 
 
 See [optics.md](docs/optics.md) for the calculations and [procedures.md](docs/procedures.md) for the focus and exposure checks.
 
+## Start the optics visualizer
+
+The visualizer is a web page. It shows the machine in 3D with the light rays from the projector to the chip and from the chip to the camera. It needs only Python 3 and a browser.
+
+1. Open a terminal in the repository folder.
+2. Start a local web server:
+
+   ```sh
+   python3 -m http.server 8765
+   ```
+
+3. Open [localhost:8765/viewer/#public](http://localhost:8765/viewer/#public) in a browser.
+4. Select **Optics only** to see the light path without the frame and the stage.
+5. To stop, press Ctrl+C in the terminal.
+
+| Control | Function |
+| --- | --- |
+| Drag | Turn the model |
+| Mouse wheel | Zoom |
+| Right drag | Move the model |
+| **Full machine**, **Optics only**, **Chip close-up** | Change the view |
+| **Transparent parts** | Show the parts as glass, so that the rays inside are visible |
+| **Rays** list and its check boxes | Select the ray set, and show or hide each light path |
+| **Public model**, **Private model** | Change the model. The private model is not in the repository. |
+
+- The page must come from the web server. It does not work if you open `viewer/index.html` directly.
+- If the terminal shows "Address already in use", a server is already running: go to step 3. Or use a different number in step 2 and in the address.
+- Without `#public` in the address, the page tries the private model first. Then select **Public model**.
+- The rays come from `viewer/rays.json`. To calculate them again, see [Run the optics checks](#run-the-optics-checks).
+
 ## Look around the assembly
 
 | Front quarter | Opposite quarter |
 | --- | --- |
 | ![Stepper from the front quarter](docs/img/gallery/stepper-studio.jpg) | ![Stepper from the opposite quarter](docs/img/gallery/stepper-reverse.jpg) |
 
-The complete model is checked in as [STEP](assembly/public/stepper.step) and [GLB](assembly/public/stepper.glb). Open the STEP file in a CAD tool to inspect dimensions, or use the browser viewer:
-
-```sh
-python3 -m http.server 8765
-```
-
-Open [localhost:8765/viewer/](http://localhost:8765/viewer/). Drag to rotate the model. **Optics only** hides the frame and stage; **Chip close-up** moves the camera to the exposure plane. The ray controls switch between individual mirrors and the full projected field.
+The complete model is checked in as [STEP](assembly/public/stepper.step) and [GLB](assembly/public/stepper.glb). Open the STEP file in a CAD tool to inspect dimensions, or use the browser viewer: see [Start the optics visualizer](#start-the-optics-visualizer).
 
 The shared models use a simplified projector body. Manufacturer CAD belongs in the ignored `vendor/` directory; assemblies built from it go in `assembly/private/`. Keep those files local. [assembly.md](docs/assembly.md) lists the sources and dimensions of the purchased parts.
 
