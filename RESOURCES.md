@@ -26,6 +26,11 @@ Onshape element ids for the adapter plate: `0e8c1f104c4c4708545e72bb` (aluminium
 |---|---|
 | TI DLPDLCR471TPEVM product page | https://www.ti.com/tool/DLPDLCR471TPEVM |
 | TI user's guide DLPU105 | https://www.ti.com/lit/pdf/DLPU105 |
+| TI programmer's guide DLPU110 (USB protocol, LED current command in table 19-91) | https://www.ti.com/lit/pdf/dlpu110 |
+| TI GUI user's guide DLPU112 (Windows program) | https://www.ti.com/lit/pdf/dlpu112 |
+| TI DLPA3005 data sheet (LED driver) | https://www.ti.com/document-viewer/dlpa3005/datasheet |
+| Lumileds DS178 data sheet (UV LED, LUXEON UV U2: 2.0 A continuous, 2.6 A pulsed) | https://lumileds.com/wp-content/uploads/files/DS178.pdf |
+| Hacker Fab stepper software; `src/dlpc.py` sends the same USB commands | https://github.com/hacker-fab/stepper |
 | TI Front-End (side) Board design package | `dlpc147.zip`, https://www.ti.com/lit/zip/DLPC147 (TI sign-in necessary) |
 | TI Formatter Board design package | `dlpc145.zip` (the user has this file; drill file `DLP046B-1-10-np.drl`) |
 | ZWO ASI174MM product page | https://www.zwoastro.com/product/asi174mm-mono |

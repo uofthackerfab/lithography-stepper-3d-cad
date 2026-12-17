@@ -127,3 +127,42 @@ If the SM1V10 has no travel left, change the tubes. No new part is necessary.
 |---|---|
 | Barrel is fully out and the pattern is not sharp (tube too short) | Put the SM1V05 between the SM1L10 and the SM1A53. This adds approximately 21 mm. |
 | Barrel is fully in and the pattern is not sharp (tube too long) | Objective tube: SM1L10 only. Projector tube: SM1V05, SM1L05, SM1A53. |
+
+## 6. Set the LED current of the projector
+
+The program `tools/projector/projector.py` sends USB commands to the projector from the Mac. HDMI carries only the picture.
+
+Status on 2026-12-10: tested on the real projector (firmware 4.5.0). The level changed from 1023 to 150, and the picture became darker. The level was still 150 after `SW1` off and on, and after a restart with the 19 V plug disconnected.
+
+CAUTION: The factory level is 1023 (approximately 4 A). The UV LED board cannot take this current. Set level 150 and read it back after a restart before you install the UV LED board. The projector keeps the level, but TI does not document this. Read the level again after a firmware change or a fault.
+
+1. Point the loose fan at the heat sinks.
+2. With power off, connect a micro-USB data cable from `J2` of the main board to the Mac.
+3. Connect the 19 V plug. Set `SW1` to on. Wait for the heartbeat light. Do not look into the lens.
+4. Find the projector and read its state. These commands change nothing:
+
+   ```bash
+   uv run tools/projector/projector.py list
+   ```
+
+   ```bash
+   uv run tools/projector/projector.py status
+   ```
+
+5. Show the bytes of the write command. This sends nothing:
+
+   ```bash
+   uv run tools/projector/projector.py set
+   ```
+
+6. Set level 150 on the three colours. The program reads the values back:
+
+   ```bash
+   uv run tools/projector/projector.py set --write
+   ```
+
+7. Set `SW1` to off. Wait until the `PROJ_ON` light is off. Then unplug.
+
+Level 150 is approximately 0.61 A, if the sense resistor is 0.036 ohm (Hacker Fab value, not measured). The program refuses levels below 51 and above 150. It also refuses to write if Dynamic Black or White Point Correction is on. The projector accepted level 51 but stayed at 150. Thus it also has a minimum level, which is not known.
+
+Flash at start-up: for approximately 0.1 s, the LEDs do not use the stored level. Two videos, at level 150 and at level 600, show the same brightness for this flash. The current is approximately 2.5 A to 2.8 A (estimate from the videos; the maximum possible is 4.2 A). The 4-LED Hacker Fab board has two parallel pairs, so each LED gets half: approximately 1.4 A, or 2.1 A at most. The LED data sheet (Lumileds DS178) permits 2.0 A continuous and 2.6 A in 10 ms pulses. Thus the flash is probably not a danger, if the LEDs have good contact with the heat sink. This is not tested with the UV LED board.
