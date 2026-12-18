@@ -166,3 +166,42 @@ CAUTION: The factory level is 1023 (approximately 4 A). The UV LED board cannot 
 Level 150 is approximately 0.61 A, if the sense resistor is 0.036 ohm (Hacker Fab value, not measured). The program refuses levels below 51 and above 150. It also refuses to write if Dynamic Black or White Point Correction is on. The projector accepted level 51 but stayed at 150. Thus it also has a minimum level, which is not known.
 
 Flash at start-up: for approximately 0.1 s, the LEDs do not use the stored level. Two videos, at level 150 and at level 600, show the same brightness for this flash. The current is approximately 2.5 A to 2.8 A (estimate from the videos; the maximum possible is 4.2 A). The 4-LED Hacker Fab board has two parallel pairs, so each LED gets half: approximately 1.4 A, or 2.1 A at most. The LED data sheet (Lumileds DS178) permits 2.0 A continuous and 2.6 A in 10 ms pulses. Thus the flash is probably not a danger, if the LEDs have good contact with the heat sink. This is not tested with the UV LED board.
+
+## 7. Show a pattern and see it with the camera
+
+Two programs do a quick test of the light path from the Mac. They do not move the stage.
+
+The Mac sees the projector as a second display with the name "DLP PICO 4K" (HDMI to the side board).
+The camera is a ZWO ASI174MM on USB. Use the square USB 3.0 socket of the camera, not the ST4 socket.
+
+The camera program needs the ZWO camera library. It is not in this repository.
+
+1. Download the "ASI Camera SDK" from https://www.zwoastro.com/software/product-sdk/.
+2. Copy `lib/mac_arm64/libASICamera2.dylib` from `ASI_linux_mac_SDK` to `vendor/zwo/libASICamera2.dylib`.
+3. Install libusb: `brew install libusb`.
+
+Procedure:
+
+1. Connect the HDMI cable and the camera. Connect the power of the projector. Set `SW1` to on.
+2. Show the test pattern on the projector. Stop the program with Ctrl+C.
+
+   ```bash
+   uv run tools/projector/pattern.py
+   ```
+
+   Other pictures: `--white`, `--black`, or `--image file.png` (1 pixel is 1 mirror).
+
+3. Open the live picture of the camera in a second terminal.
+
+   ```bash
+   uv run tools/camera/camera.py view
+   ```
+
+4. Put a flat surface that reflects below the objective. Lift it slowly. The focus is approximately 1.5 mm below the metal tip of the objective.
+5. Look at the sharpness number in the window. It is highest when the picture is in focus.
+
+Keys in the camera window: `+` and `-` change the exposure, `]` and `[` change the gain, `r` resets the best sharpness, `s` saves a picture, `q` quits.
+
+Other commands: `camera.py info` shows the camera data, and `camera.py snap file.png` saves one picture.
+
+Results on 2026-12-17, with nothing in focus: black gives a dark picture, white gives a fully white picture at 5 ms, and the test pattern gives a glow without detail.
