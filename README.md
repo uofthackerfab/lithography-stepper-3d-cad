@@ -102,7 +102,7 @@ Edit shared dimensions in [`cad/params.py`](cad/params.py). Individual part geom
 uv run --with pyvista python -m cad.assembly
 ```
 
-For printing, start with [parts.md](docs/parts.md): it lists quantities, materials, screws, and orientation. The current recommendation is a 0.4 mm nozzle, 0.2 mm layers, four walls, 40% infill, and no supports, except for `03_projector_bracket`, which needs support from the build plate. Those settings still need a physical test. Light-path parts need opaque black material; the projector mounts use PETG or ASA because they sit near a heat source.
+For printing, start with [parts.md](docs/parts.md): it lists quantities, materials, screws, and orientation. The current recommendation is a 0.4 mm nozzle, 0.2 mm layers, four walls, 40% infill, and no supports, except for `03_projector_bracket`, which needs support from the build plate. Those settings still need a physical test. The small stage parts (`stl/10_*`, `stl/11_*`) and the tools of the micro-manipulator use a 0.2 mm nozzle and 0.1 mm layers instead. Light-path parts need opaque black material; the projector mounts use PETG or ASA because they sit near a heat source.
 
 ## What to print
 

@@ -1,18 +1,27 @@
 """Parts 10 and 11. Printed substitutes for two boards of the Open Micro-Manipulator.
 
 Part 10, ball joint plate: 20 x 8 x 1.6. Six in the stage (two for each arm).
-Part 11, ball alignment disc: diameter 8 x 1.6. Two in the rod press tool.
+Part 11, ball alignment disc: diameter 8 x 0.6. Two in the rod press tool.
 
 Dimensions [V] from the order files of the project (balljoint_plate_pcb_jlcpcb.zip,
 ball_alignment_disc_pcb.zip): outline and drill files. Origin: centre of the outline.
 The seat and pin holes have their nominal size. A printed hole is smaller: open each
 hole with a drill bit of the nominal size.
+
+Disc thickness: the 1 mm ball must be out of the two faces of the disc. The caliper jaw
+pushes the ball on one face, and the ball pushes the rod on the other face.
+The KiCad file of the disc gives 1.6, but that is the KiCad default. The guide of the
+project shows a thinner disc [E]: in the section drawing of step 15 the disc is 0.75 of
+the ball diameter, and the side photo of step 15 shows about 0.8 mm with the ball out.
+A printed disc can be thicker than its file. Thus the file is 0.6: the ball is out by
+0.2 on each face, and the ball stays out if the print is as much as 0.3 too thick.
 """
 from build123d import Polygon, Pos, extrude, fillet
 
 from ..shapes import cyl
 
-T = 1.6                     # board thickness
+T = 1.6                     # thickness of the plate
+T_DISC = 0.6                # thickness of the disc: the 1 mm ball is out by 0.2 on each face
 SEAT = 0.8                  # seat for a 1 mm ball
 SEAT_X = 8.5                # the two seats are 17 mm apart
 CORD = 1.2                  # elastic cord holes (1.0 in the board; the size is not important)
@@ -35,7 +44,7 @@ def plate():
 
 
 def disc():
-    return cyl("z", 8.0, 0, T) - cyl("z", 1.0, 0, T)
+    return cyl("z", 8.0, 0, T_DISC) - cyl("z", 1.0, 0, T_DISC)
 
 
 def _batch(builder, nx, ny, pitch):

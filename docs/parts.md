@@ -54,8 +54,8 @@ Print one of each file unless the table gives a different quantity.
 | `07_chip_holder` | 1 | Holds the chip on the micro-manipulator. | Any |
 | `08_stage_base` | 1 | Locates the micro-manipulator stand below the objective. | Any |
 | `09_side_board_holder` | 1 | Holds the TI side board (HDMI) above the main board. | Any |
-| `10_ball_joint_plates_x8` | 1 | Eight ball joint plates of the micro-manipulator on one bed. Six are necessary. They replace the six plate PCBs. Not tested. | Any |
-| `11_ball_alignment_discs_x4` | 1 | Four ball alignment discs for the rod press tool. Two are necessary. They replace the disc PCBs. Not tested. | Any |
+| `10_ball_joint_plates_x8` | 1 | Eight ball joint plates of the micro-manipulator on one bed. Six are necessary. They replace the six plate PCBs. Use a 0.2 mm nozzle. Not tested with that nozzle. | Any |
+| `11_ball_alignment_discs_x4` | 1 | Four ball alignment discs for the rod press tool, 0.6 mm thick. Two are necessary. They replace the disc PCBs. Use a 0.2 mm nozzle. Not tested. | Any |
 
 "Any" means PLA or PETG of any colour.
 One 1 kg spool of matte black PETG is sufficient for all parts. This is the simplest selection.
@@ -104,6 +104,28 @@ One more file is in a different repository:
 
 These settings are recommendations. They are not tested on a printer.
 A geometry check of each STL file found only small bridges (nut pockets and screw slots). Thus supports are not necessary.
+
+### Small parts of the stage and its tools
+
+Use these settings for the parts that hold a 1 mm ball or a 2 mm rod:
+
+- `10_ball_joint_plates_x8` and `11_ball_alignment_discs_x4`
+- `machine/RubberBandCollet.stl`
+- All files in `tools/` of the micro-manipulator project (rod jigs, rod sharpener, rod press)
+
+| Setting | Value |
+|---|---|
+| Nozzle | 0.2 mm |
+| Layer height | 0.1 mm |
+| Walls | 8. This gives the same wall thickness as four walls of a 0.4 mm nozzle. |
+| Infill | 40 % |
+| Supports | Off |
+| Orientation | As opened. Do not turn the parts. |
+
+- These parts have holes of 0.8 mm to 2 mm. A 0.4 mm nozzle makes these holes too small or closes them.
+- In the first prints (0.4 mm nozzle), the ball seats of the plates were not open and the balls did not stay on the plates.
+- These settings are recommendations. They are not tested on a printer.
+- Use the 0.4 mm settings for all other parts.
 
 ## Screws
 
@@ -172,3 +194,24 @@ A geometry check of each STL file found only small bridges (nut pockets and scre
 - The board is 76.2 mm square. Its corner holes are 68.58 mm apart [V], from the TI drill file. The slots give ±3 mm.
 - Put the two M3 nuts into the pockets on the back of the holder before you bolt the holder to the uprights.
 - The cable connector of the board points down, to the main board.
+
+**10 Ball joint plate**
+- The plate replaces the plate PCB of the micro-manipulator. It is 20 × 8 × 1.6 mm.
+- The outline and the hole positions agree with the KiCad file of the project (`balljoint_plate_pcb.kicad_pcb`) [V]: two ball seats of 0.8 mm, 17 mm apart, and four pin holes of 2.0 mm.
+- The cord holes are 1.2 mm. They are 1.0 mm in the board. This size is not important.
+- A 1 mm ball sits on the rim of a seat. It goes 0.2 mm into the seat. Its top is 0.8 mm above the plate.
+- Put the balls on the face that was up on the printer. The holes are smaller on the face that was on the bed.
+- After the print, look through each seat and each cord hole. If a hole is closed, open it with a pin or a 0.8 mm drill bit. Do not make a seat larger than 0.8 mm.
+- Before you apply glue, put a ball on each seat and look from the side. All balls must be at the same height.
+- Clean the balls with acetone before you apply glue.
+
+**11 Ball alignment disc**
+- The disc holds a 1 mm ball on the end of a rod collet of the press tool. It replaces the disc PCB of the project.
+- It is 8 mm in diameter and 0.6 mm thick. The hole is 1.0 mm.
+- The ball must be out of the two faces of the disc. The caliper jaw pushes the ball on one face. The ball pushes the rod on the other face.
+- If the ball is below a face, the force goes through the plastic. Then the seat in the rod is not accurate.
+- The KiCad file of the project gives 1.6 mm, but that is the KiCad default. The Stepwise guide shows a thinner disc: approximately 0.8 mm, with the ball out of the two faces (step 15, section drawing and side photo) [E].
+- The file is 0.6 mm because a printed disc can be thicker than its file. The ball is then out by 0.2 mm on each face.
+- The first version of this file was 1.6 mm thick. Do not use a disc of that version.
+- Check after the print: push a ball into the hole. The ball must be visible above the two faces. If it is not, the disc is too thick. Do not use it.
+- The ball must fit with light force. If it does not go in, open the hole with a 1 mm drill bit.
