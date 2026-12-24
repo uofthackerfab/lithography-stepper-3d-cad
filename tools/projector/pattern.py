@@ -11,6 +11,7 @@
     uv run tools/projector/pattern.py --save p.png     (write the test pattern to a file, show nothing)
 
 Add --wait SECONDS to wait until the projector is on. Stop the program with Ctrl+C.
+The program stops by itself when the projector is switched off or unplugged.
 The picture is in a window without a frame that covers only the projector display.
 """
 
@@ -86,7 +87,7 @@ def main() -> None:
         return
 
     from AppKit import (NSApplication, NSApplicationActivationPolicyAccessory, NSBackingStoreBuffered, NSColor,
-                        NSImage, NSImageScaleNone, NSImageView, NSScreenSaverWindowLevel, NSWindow,
+                        NSImage, NSImageScaleNone, NSImageView, NSScreen, NSScreenSaverWindowLevel, NSWindow,
                         NSWindowStyleMaskBorderless)
     from Foundation import NSData, NSMakeRect, NSMakeSize, NSTimer
     from PIL import Image
@@ -122,7 +123,15 @@ def main() -> None:
 
     signal.signal(signal.SIGINT, lambda *_: app.terminate_(None))
     signal.signal(signal.SIGTERM, lambda *_: app.terminate_(None))
-    NSTimer.scheduledTimerWithTimeInterval_repeats_block_(0.25, True, lambda _t: None)   # lets Python see Ctrl+C
+
+    def watch(_timer):
+        # If the projector goes off, macOS moves the window to the laptop screen, where it covers
+        # everything. Thus the program stops when the projector display is not there.
+        if not any(NAME in s.localizedName() for s in NSScreen.screens()):
+            window.orderOut_(None)
+            app.terminate_(None)
+
+    NSTimer.scheduledTimerWithTimeInterval_repeats_block_(0.25, True, watch)   # also lets Python see Ctrl+C
     app.run()
 
 
