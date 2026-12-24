@@ -176,7 +176,10 @@ Use these settings for the parts that hold a 1 mm ball or a 2 mm rod:
 **07 Chip holder**
 - The pocket is 32.15 mm square and 0.4 mm deep. The chip surface is 0.1 mm above the plate.
 - The screw heads are below the chip.
-- A 1 mm pocket in the bottom face gives space for a band collet of the stage. The collet is 0.5 mm above the end effector.
+- One corner of the plate is open. The upper rod of motor 1 is 0.5 mm below the plate, and the rod tilts up when the end effector moves down. The open corner gives space for the rod and its band collet.
+- A 2.5 mm pocket in the bottom face gives space for the rod end and the stretch cord.
+- The chip corner above the open corner has no support. This is permitted.
+- Put the open corner above the rods of motor 1.
 - Hold the chip with polyimide tape on two corners. The tape is thinner than the 1.5 mm space below the objective.
 
 **08 Stage base**
