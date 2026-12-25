@@ -22,6 +22,7 @@
 <div id="bar">
   <button data-file="../assembly/private/stepper.glb">Private model</button>
   <button data-file="../assembly/public/stepper.glb">Public model</button>
+  <button data-file="../xyz_stage/step/design_b.glb" data-build="xyz_stage.assembly">Design B</button>
   &nbsp;View:
   <button id="full">Full machine</button>
   <button id="optics">Optics only</button>
@@ -31,7 +32,7 @@
   <div id="legend">Rays: <select id="set"></select> <span id="switches"></span></div>
 </div>
 <script type="module">
-// Shows assembly/*/stepper.glb. Start a web server in the repository root, then open /viewer/.
+// Shows assembly/*/stepper.glb, or design B (xyz_stage). Start a web server in the repository root, then open /viewer/.
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
@@ -168,6 +169,7 @@ document.getElementById("chip").onclick = () => {        // the place where the 
 };
 
 function load(file) {
+  const build = document.querySelector(`button[data-file="${file}"]`).dataset.build || "cad.assembly";
   msg.textContent = "Loading " + file + " ...";
   new GLTFLoader().load(file, (gltf) => {
     if (model) scene.remove(model);
@@ -184,11 +186,12 @@ function load(file) {
     msg.textContent = "Drag: turn. Wheel: zoom. Right drag: move.";
     if (opticsOnly) look(rays, new THREE.Vector3(0.75, 0.2, 0.6), 2.1);   // "Optics only" was selected before the model came
   }, undefined, () => {
-    msg.textContent = file + " is not present. Build it with: uv run --with pyvista python -m cad.assembly";
+    msg.textContent = file + " is not present. Build it with: uv run --with pyvista python -m " + build;
   });
 }
 document.querySelectorAll("button[data-file]").forEach((b) => b.onclick = () => load(b.dataset.file));
-load(location.hash === "#public" ? "../assembly/public/stepper.glb" : "../assembly/private/stepper.glb");
+const START = { "#public": "../assembly/public/stepper.glb", "#b": "../xyz_stage/step/design_b.glb" };
+load(START[location.hash] || "../assembly/private/stepper.glb");
 // Draw only after a change. A still picture then uses no power.
 let draw = 2;
 const redraw = () => { draw = 2; };
