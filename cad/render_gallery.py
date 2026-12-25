@@ -1,4 +1,6 @@
-"""Render four unlabelled views of the checked-in public assembly.
+"""Render unlabelled views of the checked-in public assembly: the four upper corners and the stage zone.
+
+All views are isometric: the camera is 45 degrees to the side and 35.3 degrees above the horizon.
 
 uv run --no-project --python 3.12 --with pyvista --with trimesh python cad/render_gallery.py
 """
@@ -39,8 +41,29 @@ def load_meshes():
     return result
 
 
-def render(meshes, name, position, focus, scale, dark=False):
-    plotter = pv.Plotter(off_screen=True, window_size=(1920, 1200), lighting=None)
+def frame(points, side, size, margin=1.06):
+    """Camera position, focus and scale of an isometric view that shows all the points.
+
+    side = (x, y): the camera is on this side of the model, each value -1 or +1.
+    """
+    out = np.array([side[0], side[1], 1.0]) / np.sqrt(3)        # from the model to the camera
+    right = np.cross(-out, (0, 0, 1))
+    right /= np.linalg.norm(right)
+    up = np.cross(right, -out)
+    u, v, w = points @ right, points @ up, points @ out
+    focus = (u.min() + u.max()) / 2 * right + (v.min() + v.max()) / 2 * up + w.mean() * out
+    scale = max(np.ptp(v) / 2, np.ptp(u) / 2 * size[1] / size[0]) * margin
+    return tuple(focus + 2500 * out), tuple(focus), scale
+
+
+def render(meshes, name, side, box=None, dark=False):
+    size = (1920, 1500) if box is None else (1920, 1200)
+    points = np.vstack([mesh.points for mesh, _ in meshes])
+    if box is not None:                                         # show only this zone: x0, x1, y0, y1, z0, z1
+        low, high = np.array(box[0::2]), np.array(box[1::2])
+        points = points[np.all((points >= low) & (points <= high), axis=1)]
+    position, focus, scale = frame(points, side, size)
+    plotter = pv.Plotter(off_screen=True, window_size=size, lighting=None)
     plotter.set_background("#151d29" if dark else "#f4f3ef")
     for mesh, colour in meshes:
         plotter.add_mesh(mesh, color=colour, smooth_shading=True,
@@ -55,6 +78,7 @@ def render(meshes, name, position, focus, scale, dark=False):
         ((550, -200, 550), 0.65, "#e4eeff"),
         ((50, 500, 800), 0.9, "#ffffff"),
     ]:
+        location = (location[0], -side[1] * location[1], location[2])   # the lights are on the side of the camera
         plotter.add_light(pv.Light(position=location, focal_point=(0, 0, 230),
                                    color=colour, intensity=intensity,
                                    light_type="scene light"))
@@ -73,14 +97,17 @@ def render(meshes, name, position, focus, scale, dark=False):
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     meshes = load_meshes()
+    stage = (-110, 110, -130, 60, 0, 330)
     views = [
-        ("stepper-studio", (-800, -1100, 800), (0, -80, 235), 340, False),
-        ("stepper-reverse", (850, -850, 650), (0, -80, 235), 340, False),
-        ("stepper-dark", (-800, -1100, 800), (0, -80, 235), 340, True),
-        ("stepper-detail", (-550, -850, 450), (0, 5, 215), 155, False),
+        ("stepper-front-left", (-1, -1), None, False),
+        ("stepper-front-right", (1, -1), None, False),
+        ("stepper-rear-left", (-1, 1), None, False),
+        ("stepper-rear-right", (1, 1), None, False),
+        ("stepper-dark", (-1, -1), None, True),
+        ("stepper-detail", (-1, -1), stage, False),
     ]
-    for name, position, focus, scale, dark in views:
-        render(meshes, name, position, focus, scale, dark)
+    for name, side, box, dark in views:
+        render(meshes, name, side, box, dark)
 
 
 if __name__ == "__main__":

@@ -2,21 +2,31 @@
 
 A maskless lithography stepper: projector, optics, camera, chip stage, and the frame that holds them together.
 
-![Complete stepper assembly](docs/img/gallery/stepper-studio.jpg)
+![Complete stepper assembly](docs/img/gallery/stepper-front-left.jpg)
 
-The goal is to expose patterns with **<1 µm features** on a photoresist-coated chip. A DLP projector supplies the pattern, a microscope objective reduces it, and a micro-manipulator positions the chip below the objective. The mounts and brackets are generated in Python, so changing a dimension means editing a parameter and rebuilding the parts.
+The goal is to expose patterns with **<1 µm features** on a photoresist-coated chip. A DLP projector supplies the pattern, a microscope objective reduces it, and a stage positions the chip below the objective. The mounts and brackets are generated in Python, so changing a dimension means editing a parameter and rebuilding the parts.
 
-This repo contains the full mechanical assembly, the printable parts, and optical simulations. The micro-manipulator comes from a separate project; its source files and attribution are linked in [RESOURCES.md](RESOURCES.md).
+This repo contains the full mechanical assembly, the printable parts, optical simulations, assembly guides, and small programs for the projector and the camera. It has two designs for the chip stage. Design A is a micro-manipulator from a separate project; its source files and attribution are linked in [RESOURCES.md](RESOURCES.md). Design B is a bought XYZ stage with three motors: see [xyz_stage/README.md](xyz_stage/README.md).
 
 ## Where it stands
 
-The current work is CAD and simulation. The printed parts have not been printed or fit-tested yet, and there are no measured exposure results in this repo.
+Status on 2026-12-25. There are no exposure results yet.
+
+| Area | State | Where |
+| --- | --- | --- |
+| Frame, optics mounts, projector mounts | CAD complete. The parts are printed. | [What to print](#what-to-print) |
+| Assembly | Two guides with a picture for each step. The machine is in assembly. | [Assembly guides](#assembly-guides) |
+| Projector | Tested on 2026-12-10: the LED current is set from the Mac. | [procedures.md](docs/procedures.md), section 6 |
+| Light path | First test on 2026-12-17: the camera sees the light of the projector. Nothing is in focus yet. | [procedures.md](docs/procedures.md), section 7 |
+| Stage, design A (micro-manipulator) | In the main model. The build is in work. | [Two designs for the chip stage](#two-designs-for-the-chip-stage) |
+| Stage, design B (bought XYZ stage) | Complete and checked in CAD. Nothing is bought or printed. | [xyz_stage/README.md](xyz_stage/README.md) |
+| Optics | Ray model and image simulations. No measured line widths. | [optics.md](docs/optics.md) |
 
 The distinction between pixel size and printable feature size matters here. With 10× reduction, one projector pixel covers **0.54 µm** at the chip. The present 400 nm, NA 0.25 optical model puts reliable line widths closer to **1.1 µm**. Submicron features are the target; they still need to be demonstrated in resist. [The optics notes](docs/optics.md) show the assumptions and simulations behind those numbers.
 
 ## How it works
 
-Light travels down from the projector's digital micromirror device (DMD), through a beamsplitter cube and a 10× objective, to the chip. The chip sits on the micro-manipulator below the objective. Moving the stage lets the machine expose another part of the chip.
+Light travels down from the projector's digital micromirror device (DMD), through a beamsplitter cube and a 10× objective, to the chip. The chip sits on the stage below the objective. Moving the stage lets the machine expose another part of the chip.
 
 The camera looks back through the same objective. Light from the chip travels up to the cube, then turns toward the camera at the rear of the frame. Matching the camera and projector optical distances gives a common starting point for focus. UV exposure focus still needs its own calibration.
 
@@ -42,6 +52,8 @@ See [optics.md](docs/optics.md) for the calculations and [procedures.md](docs/pr
 
 The visualizer is a web page. It shows the machine in 3D with the light rays from the projector to the chip and from the chip to the camera. It needs only Python 3 and a browser.
 
+![The visualizer with the public model and the rays of two mirrors](docs/img/viewer.png)
+
 1. Open a terminal in the repository folder.
 2. Start a local web server:
 
@@ -61,7 +73,7 @@ The visualizer is a web page. It shows the machine in 3D with the light rays fro
 | **Full machine**, **Optics only**, **Chip close-up** | Change the view |
 | **Transparent parts** | Show the parts as glass, so that the rays inside are visible |
 | **Rays** list and its check boxes | Select the ray set, and show or hide each light path |
-| **Public model**, **Private model** | Change the model. The private model is not in the repository. |
+| **Public model**, **Private model**, **Design B** | Change the model. The private model and the model of design B are not in the repository. For design B, see [xyz_stage/README.md](xyz_stage/README.md). |
 
 - The page must come from the web server. It does not work if you open `viewer/index.html` directly.
 - If the terminal shows "Address already in use", a server is already running: go to step 3. Or use a different number in step 2 and in the address.
@@ -70,13 +82,50 @@ The visualizer is a web page. It shows the machine in 3D with the light rays fro
 
 ## Look around the assembly
 
-| Front quarter | Opposite quarter |
+All views are isometric: the camera is 45° to the side and 35.3° above the horizon. The model has stage design A.
+
+| Front left | Front right |
 | --- | --- |
-| ![Stepper from the front quarter](docs/img/gallery/stepper-studio.jpg) | ![Stepper from the opposite quarter](docs/img/gallery/stepper-reverse.jpg) |
+| ![Stepper from the front left](docs/img/gallery/stepper-front-left.jpg) | ![Stepper from the front right](docs/img/gallery/stepper-front-right.jpg) |
+| **Rear left** | **Rear right** |
+| ![Stepper from the rear left](docs/img/gallery/stepper-rear-left.jpg) | ![Stepper from the rear right](docs/img/gallery/stepper-rear-right.jpg) |
+
+A drawing with the name of each part is in [assembly.md](docs/assembly.md).
 
 The complete model is checked in as [STEP](assembly/public/stepper.step) and [GLB](assembly/public/stepper.glb). Open the STEP file in a CAD tool to inspect dimensions, or use the browser viewer: see [Start the optics visualizer](#start-the-optics-visualizer).
 
 The shared models use a simplified projector body. Manufacturer CAD belongs in the ignored `vendor/` directory; assemblies built from it go in `assembly/private/`. Keep those files local. [assembly.md](docs/assembly.md) lists the sources and dimensions of the purchased parts.
+
+## Two designs for the chip stage
+
+The stage holds the chip below the objective and moves it in X, Y and Z. The frame, the optics and the projector are the same for the two designs. The chip surface is at the same position.
+
+| | Design A | Design B |
+| --- | --- | --- |
+| | ![Stage of design A below the objective](docs/img/gallery/stepper-detail.jpg) | ![Stage of design B below the objective](xyz_stage/img/stage_left_angle.png) |
+| Stage | [Open Micro-Manipulator](https://github.com/0x23/MicroManipulatorStepper): three motors move one platform through six rods | Bought manual XYZ stage (LD40-LM). Three motors turn its micrometers. |
+| Made by hand | Rods, ball joints, magnets, cords | Nothing. Printed mounts and couplings only. |
+| Travel | Refer to the project | X and Y ± 6.5 mm, Z 10 mm |
+| Files here | Chip holder, stage base, ball joint plates and discs ([parts.md](docs/parts.md)); order files for circuit boards ([pcb/](pcb/README.md)) | All of it: [xyz_stage/](xyz_stage/README.md) |
+| Guide | [stage_assembly_guide.pdf](docs/stage_assembly_guide.pdf) | [xyz_stage/README.md](xyz_stage/README.md), section 6 |
+| State | In the main model. The build is in work. | Complete and checked in CAD. Not tested on hardware. |
+
+The full stepper with design B, from the four upper corners:
+
+| Front left | Front right |
+| --- | --- |
+| ![Design B from the front left](xyz_stage/img/build_front_left.jpg) | ![Design B from the front right](xyz_stage/img/build_front_right.jpg) |
+| **Rear left** | **Rear right** |
+| ![Design B from the rear left](xyz_stage/img/build_rear_left.jpg) | ![Design B from the rear right](xyz_stage/img/build_rear_right.jpg) |
+
+The small parts of design A that are in this repository:
+
+| Ball joint plate | Ball alignment disc |
+| --- | --- |
+| <img src="docs/img/10_ball_joint_plate.png" alt="Ball joint plate" width="320"> | <img src="docs/img/11_ball_alignment_disc.png" alt="Ball alignment disc" width="320"> |
+| 6 for one stage. Holds two 1 mm balls. | 2. A tool for the rods. |
+
+The original project makes these two parts as circuit boards. [pcb/README.md](pcb/README.md) has the order files and the order settings.
 
 ## Build the parts
 
@@ -127,7 +176,45 @@ This table lists the parts of the stepper itself. It does not list the parts of 
 
 14 files, 18 pieces. Without the two optional parts: 12 files, 13 pieces.
 
-The files `stl/10_*.stl` and `stl/11_*.stl` are for the micro-manipulator stage. They are not in this table.
+The files `stl/10_*.stl` and `stl/11_*.stl` are for the micro-manipulator stage (design A). They are not in this table.
+The 11 files of design B are in [`xyz_stage/stl/`](xyz_stage/stl/). [xyz_stage/README.md](xyz_stage/README.md), section 4, has a picture of each.
+
+## Assembly guides
+
+Each guide is a PDF with one page for each step: the parts, a picture of the action, a picture of the result.
+
+| Guide | Steps | Sample pages |
+| --- | --- | --- |
+| [assembly_guide.pdf](docs/assembly_guide.pdf): optics, frame, projector, boards | 16 | <img src="docs/img/guide_stepper.png" alt="Four pages of the stepper guide" width="520"> |
+| [stage_assembly_guide.pdf](docs/stage_assembly_guide.pdf): stage of design A | 17 | <img src="docs/img/guide_stage.png" alt="Four pages of the stage guide" width="520"> |
+
+The text version, with the checks and the focus procedure, is [procedures.md](docs/procedures.md). The guide for design B is in [xyz_stage/README.md](xyz_stage/README.md).
+
+## Optics results
+
+These pictures come from the programs in [`optics/`](optics/). [optics.md](docs/optics.md) explains each one.
+
+| | |
+| --- | --- |
+| ![Ray diagram](docs/img/optics_rays.png) Rays from the mirror chip to the chip | ![Two mirrors and their images](docs/img/optics_3d.png) Two mirrors and their images |
+| ![Images of two mirrors on the chip](docs/img/optics_3d_chip.png) The images of two mirrors on the chip | ![Mirror pitch and image pitch](docs/img/optics_pixels.png) Mirror pitch 5.4 µm, image pitch 0.54 µm |
+| ![Airy pattern](docs/img/optics_sim_1_airy.png) Image of one point | ![Lines of 1 to 4 mirrors](docs/img/optics_sim_2_lines.png) Lines of 1 to 4 mirrors |
+| ![Contrast against focus](docs/img/optics_sim_3_focus.png) Contrast against focus | ![Test pattern](docs/img/optics_sim_4_pattern.png) Test pattern at the chip |
+| ![Line width against dose](docs/img/optics_sim_5_dose.png) Line width against dose | |
+
+## Projector and camera programs
+
+Three programs in [`tools/`](tools/) operate the projector and the camera from a Mac. Each one runs with `uv run` and gets its own libraries. The camera program also needs the ZWO camera library, which is not in this repository. [procedures.md](docs/procedures.md), sections 6 and 7, has the steps.
+
+| Program | Function |
+| --- | --- |
+| [`tools/projector/projector.py`](tools/projector/projector.py) | Reads and sets the LED current of the projector over USB |
+| [`tools/projector/pattern.py`](tools/projector/pattern.py) | Shows a picture on the projector over HDMI: a test pattern, white, black, or your file. 1 pixel is 1 mirror. |
+| [`tools/camera/camera.py`](tools/camera/camera.py) | Shows the live picture of the camera with a sharpness number, and saves pictures |
+
+The test pattern of `pattern.py` (1920 × 1080; line widths of 2 to 32 mirrors):
+
+![Test pattern for the projector](docs/img/projector_test_pattern.png)
 
 ## Run the optics checks
 
@@ -148,6 +235,14 @@ To render the gallery views from the checked-in public GLB:
 uv run --no-project --python 3.12 --with pyvista --with trimesh python cad/render_gallery.py
 ```
 
+To render the picture of each part in `stl/`:
+
+```sh
+uv run --with pyvista python -m cad.render
+```
+
+The pictures of design B come from `xyz_stage.assembly` and `xyz_stage.render`: see [xyz_stage/README.md](xyz_stage/README.md), section 10.
+
 ## Files
 
 | Path | What's there |
@@ -156,15 +251,25 @@ uv run --no-project --python 3.12 --with pyvista --with trimesh python cad/rende
 | [`cad/params.py`](cad/params.py) | Shared dimensions and fit allowances |
 | [`cad/parts/`](cad/parts/) | Python geometry for each printed part |
 | [`cad/assembly.py`](cad/assembly.py), [`cad/purchased.py`](cad/purchased.py) | Part placement and purchased component models |
+| [`cad/render.py`](cad/render.py), [`cad/render_gallery.py`](cad/render_gallery.py) | Pictures of the parts and of the assembly |
 | [`assembly/public/`](assembly/public/) | Shareable STEP and GLB assemblies |
 | [`viewer/`](viewer/) | Interactive assembly and light-path viewer |
 | [`optics/`](optics/) | Ray tracing and image simulations |
+| [`xyz_stage/`](xyz_stage/) | Design B of the stage: parts, checks, parts list, assembly, wiring |
+| [`tools/`](tools/) | Programs for the projector and the camera |
+| [`pcb/`](pcb/) | Order files for the two circuit-board parts of design A |
+| [`docs/assembly_guide.pdf`](docs/assembly_guide.pdf), [`docs/stage_assembly_guide.pdf`](docs/stage_assembly_guide.pdf) | Assembly guides with a picture for each step |
 | [`docs/assembly.md`](docs/assembly.md) | Assembly views, coordinates, and dimensions |
 | [`docs/parts.md`](docs/parts.md) | Parts, hardware, and print settings |
-| [`docs/procedures.md`](docs/procedures.md) | Printing, assembly, focus, and test exposures |
+| [`docs/procedures.md`](docs/procedures.md) | Printing, assembly, focus, projector and camera tests |
+| [`docs/optics.md`](docs/optics.md) | Optical calculations and simulations |
 | [`docs/dimensions.md`](docs/dimensions.md) | Dimension sources and open questions |
 | [`RESOURCES.md`](RESOURCES.md) | Component links and upstream projects |
 
 ## Next steps
 
-Print the mounts, check the fits, and assemble the optical path. Then find the UV focus and exposure dose with test patterns. Measured line widths, repeatability of the stage, and registration between adjacent exposures will tell us what the complete machine can actually do.
+1. Complete one stage. For design B: buy the stage and the motors, do the checks on the real stage, then print the parts.
+2. Bring the chip into focus with the camera, then the projected pattern.
+3. Find the UV focus and the exposure dose with test patterns.
+
+Measured line widths, repeatability of the stage, and registration between adjacent exposures will tell us what the complete machine can actually do.
