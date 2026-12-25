@@ -75,7 +75,7 @@ The visualizer is a web page. It shows the machine in 3D with the light rays fro
 | **Rays** list and its check boxes | Select the ray set, and show or hide each light path |
 | **Public model**, **Private model**, **Design B** | Change the model. The private model and the model of design B are not in the repository. For design B, see [xyz_stage/README.md](xyz_stage/README.md). |
 
-- The page must come from the web server. It does not work if you open `viewer/index.html` directly.
+- The page must come from the web server. It does not work if `viewer/index.html` is opened directly.
 - If the terminal shows "Address already in use", a server is already running: go to step 3. Or use a different number in step 2 and in the address.
 - Without `#public` in the address, the page tries the private model first. Then select **Public model**.
 - The rays come from `viewer/rays.json`. To calculate them again, see [Run the optics checks](#run-the-optics-checks).
@@ -84,13 +84,8 @@ The visualizer is a web page. It shows the machine in 3D with the light rays fro
 
 All views are isometric: the camera is 45° to the side and 35.3° above the horizon. The model has stage design A.
 
-| Front left | Front right |
-| --- | --- |
-| ![Stepper from the front left](docs/img/gallery/stepper-front-left.jpg) | ![Stepper from the front right](docs/img/gallery/stepper-front-right.jpg) |
-| **Rear left** | **Rear right** |
-| ![Stepper from the rear left](docs/img/gallery/stepper-rear-left.jpg) | ![Stepper from the rear right](docs/img/gallery/stepper-rear-right.jpg) |
-
-A drawing with the name of each part is in [assembly.md](docs/assembly.md).
+<p><img src="docs/img/gallery/stepper-front-left.jpg" alt="Stepper from the front left" width="49%"> <img src="docs/img/gallery/stepper-front-right.jpg" alt="Stepper from the front right" width="49%"></p>
+<p><img src="docs/img/gallery/stepper-rear-left.jpg" alt="Stepper from the rear left" width="49%"> <img src="docs/img/gallery/stepper-rear-right.jpg" alt="Stepper from the rear right" width="49%"></p>
 
 The complete model is checked in as [STEP](assembly/public/stepper.step) and [GLB](assembly/public/stepper.glb). Open the STEP file in a CAD tool to inspect dimensions, or use the browser viewer: see [Start the optics visualizer](#start-the-optics-visualizer).
 
@@ -112,18 +107,15 @@ The stage holds the chip below the objective and moves it in X, Y and Z. The fra
 
 The full stepper with design B, from the four upper corners:
 
-| Front left | Front right |
-| --- | --- |
-| ![Design B from the front left](xyz_stage/img/build_front_left.jpg) | ![Design B from the front right](xyz_stage/img/build_front_right.jpg) |
-| **Rear left** | **Rear right** |
-| ![Design B from the rear left](xyz_stage/img/build_rear_left.jpg) | ![Design B from the rear right](xyz_stage/img/build_rear_right.jpg) |
+<p><img src="xyz_stage/img/build_front_left.jpg" alt="Design B from the front left" width="49%"> <img src="xyz_stage/img/build_front_right.jpg" alt="Design B from the front right" width="49%"></p>
+<p><img src="xyz_stage/img/build_rear_left.jpg" alt="Design B from the rear left" width="49%"> <img src="xyz_stage/img/build_rear_right.jpg" alt="Design B from the rear right" width="49%"></p>
 
 The small parts of design A that are in this repository:
 
-| Ball joint plate | Ball alignment disc |
-| --- | --- |
-| <img src="docs/img/10_ball_joint_plate.png" alt="Ball joint plate" width="320"> | <img src="docs/img/11_ball_alignment_disc.png" alt="Ball alignment disc" width="320"> |
-| 6 for one stage. Holds two 1 mm balls. | 2. A tool for the rods. |
+| Picture | Part | File | Qty |
+|---|---|---|---|
+| <img src="docs/img/10_ball_joint_plate.png" alt="Ball joint plate" width="160"> | Ball joint plate. Holds two 1 mm balls. | [`stl/10_ball_joint_plate.stl`](stl/10_ball_joint_plate.stl) | 6 |
+| <img src="docs/img/11_ball_alignment_disc.png" alt="Ball alignment disc" width="160"> | Ball alignment disc. A tool for the rods. | [`stl/11_ball_alignment_disc.stl`](stl/11_ball_alignment_disc.stl) | 2 |
 
 The original project makes these two parts as circuit boards. [pcb/README.md](pcb/README.md) has the order files and the order settings.
 
@@ -194,13 +186,11 @@ The text version, with the checks and the focus procedure, is [procedures.md](do
 
 These pictures come from the programs in [`optics/`](optics/). [optics.md](docs/optics.md) explains each one.
 
-| | |
-| --- | --- |
-| ![Ray diagram](docs/img/optics_rays.png) Rays from the mirror chip to the chip | ![Two mirrors and their images](docs/img/optics_3d.png) Two mirrors and their images |
-| ![Images of two mirrors on the chip](docs/img/optics_3d_chip.png) The images of two mirrors on the chip | ![Mirror pitch and image pitch](docs/img/optics_pixels.png) Mirror pitch 5.4 µm, image pitch 0.54 µm |
-| ![Airy pattern](docs/img/optics_sim_1_airy.png) Image of one point | ![Lines of 1 to 4 mirrors](docs/img/optics_sim_2_lines.png) Lines of 1 to 4 mirrors |
-| ![Contrast against focus](docs/img/optics_sim_3_focus.png) Contrast against focus | ![Test pattern](docs/img/optics_sim_4_pattern.png) Test pattern at the chip |
-| ![Line width against dose](docs/img/optics_sim_5_dose.png) Line width against dose | |
+<p><img src="docs/img/optics_rays.png" alt="Ray diagram" width="49%"> <img src="docs/img/optics_3d.png" alt="Two mirrors and their images" width="49%"></p>
+<p><img src="docs/img/optics_3d_chip.png" alt="Images of two mirrors on the chip" width="49%"> <img src="docs/img/optics_pixels.png" alt="Mirror pitch and image pitch" width="49%"></p>
+<p><img src="docs/img/optics_sim_1_airy.png" alt="Airy pattern" width="49%"> <img src="docs/img/optics_sim_2_lines.png" alt="Lines of 1 to 4 mirrors" width="49%"></p>
+<p><img src="docs/img/optics_sim_3_focus.png" alt="Contrast against focus" width="49%"> <img src="docs/img/optics_sim_4_pattern.png" alt="Test pattern" width="49%"></p>
+<p><img src="docs/img/optics_sim_5_dose.png" alt="Line width against dose" width="49%"></p>
 
 ## Projector and camera programs
 
@@ -209,7 +199,7 @@ Three programs in [`tools/`](tools/) operate the projector and the camera from a
 | Program | Function |
 | --- | --- |
 | [`tools/projector/projector.py`](tools/projector/projector.py) | Reads and sets the LED current of the projector over USB |
-| [`tools/projector/pattern.py`](tools/projector/pattern.py) | Shows a picture on the projector over HDMI: a test pattern, white, black, or your file. 1 pixel is 1 mirror. |
+| [`tools/projector/pattern.py`](tools/projector/pattern.py) | Shows a picture on the projector over HDMI: a test pattern, white, black, or a picture file. 1 pixel is 1 mirror. |
 | [`tools/camera/camera.py`](tools/camera/camera.py) | Shows the live picture of the camera with a sharpness number, and saves pictures |
 
 The test pattern of `pattern.py` (1920 × 1080; line widths of 2 to 32 mirrors):
@@ -272,4 +262,4 @@ The pictures of design B come from `xyz_stage.assembly` and `xyz_stage.render`: 
 2. Bring the chip into focus with the camera, then the projected pattern.
 3. Find the UV focus and the exposure dose with test patterns.
 
-Measured line widths, repeatability of the stage, and registration between adjacent exposures will tell us what the complete machine can actually do.
+Measured line widths, repeatability of the stage, and registration between adjacent exposures will show what the complete machine can actually do.

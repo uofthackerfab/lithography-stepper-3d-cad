@@ -9,10 +9,10 @@ The frame, the optics and the projector do not change.
 | | |
 |---|---|
 | Stage | ToAuto LD40-LM. Table 40 × 40 mm. X and Y ± 6.5 mm, Z 10 mm. |
-| Motors | Three 17HS08-1004S (NEMA 17, 1.8°, 21.5 mm long, 140 g). Design A keeps your first three motors. |
-| Control | Your Arduino, CNC Shield V3 and TMC2209 drivers, with GRBL. |
+| Motors | Three 17HS08-1004S (NEMA 17, 1.8°, 21.5 mm long, 140 g). Design A keeps its three motors. |
+| Control | Arduino, CNC Shield V3 and TMC2209 drivers, with GRBL. All are in stock. |
 | Mounts and couplings | Own design, made for accuracy. Refer to section 9. The stage stays as the maker assembled it: only its three locks come off. |
-| Screws | All from your stock. No screw to buy. |
+| Screws | All from stock. No screw to buy. |
 | Chip surface | 134.7 mm above the bench, on the optical axis. Same as design A. |
 
 ## Pictures
@@ -22,23 +22,14 @@ Blue and orange: printed mounts. Yellow and red: printed couplings and lock ring
 
 The stage zone:
 
-| Front right | Front left |
-|---|---|
-| ![Stage zone from the front right](img/stage_angle.png) | ![Stage zone from the front left](img/stage_left_angle.png) |
-| **Rear right** | **Rear left** |
-| ![Stage zone from the rear right](img/stage_rear_right.png) | ![Stage zone from the rear left](img/stage_rear_left.png) |
-
-| Front | Right | Top, optics hidden |
-|---|---|---|
-| ![Stage zone from the front](img/stage_front.png) | ![Stage zone from the right](img/stage_right.png) | ![Stage zone from above](img/stage_top.png) |
+<p><img src="img/stage_left_angle.png" alt="Stage zone from the front left" width="49%"> <img src="img/stage_angle.png" alt="Stage zone from the front right" width="49%"></p>
+<p><img src="img/stage_rear_left.png" alt="Stage zone from the rear left" width="49%"> <img src="img/stage_rear_right.png" alt="Stage zone from the rear right" width="49%"></p>
+<p><img src="img/stage_front.png" alt="Stage zone from the front" width="32%"> <img src="img/stage_right.png" alt="Stage zone from the right" width="32%"> <img src="img/stage_top.png" alt="Stage zone from above, optics hidden" width="32%"></p>
 
 The full stepper:
 
-| Front left | Front right |
-|---|---|
-| ![Stepper from the front left](img/build_front_left.jpg) | ![Stepper from the front right](img/build_front_right.jpg) |
-| **Rear left** | **Rear right** |
-| ![Stepper from the rear left](img/build_rear_left.jpg) | ![Stepper from the rear right](img/build_rear_right.jpg) |
+<p><img src="img/build_front_left.jpg" alt="Stepper from the front left" width="49%"> <img src="img/build_front_right.jpg" alt="Stepper from the front right" width="49%"></p>
+<p><img src="img/build_rear_left.jpg" alt="Stepper from the rear left" width="49%"> <img src="img/build_rear_right.jpg" alt="Stepper from the rear right" width="49%"></p>
 
 The pictures of the full stepper show the public model: the projector is a simple shape.
 
@@ -70,20 +61,20 @@ Checked in the data of the manufacturers (read 2026-12-25):
 - Motor 17HS08-1004S (StepperOnline): four leads of 400 mm, the lead colours of each coil, 1.0 A, shaft and body dimensions.
 - Driver TMC2209 (BigTreeTech): 8 microsteps with no jumpers. RMS current = Vref ÷ 1.41. Factory setting: about 1.2 V.
 - Stage (catalogue drawing): the base has four holes for M3 countersunk screws. The Z thimble is 45.5 mm out at the low end of Z.
-- Your parts list has the Arduino, the CNC Shield V3, four TMC2209 V1.3, the 12 V supply, jumper wires, and all screws, nuts and pins.
+- The parts list of the project has the Arduino, the CNC Shield V3, four TMC2209 V1.3, the 12 V supply, jumper wires, and all screws, nuts and pins.
 
 Not checked. These are the risks:
 
 - No real LD40-LM was measured. All stage dimensions are from the catalogue drawing and from the Hacker Fab CAD model of the stage.
-  Do the checks in section 5 when the stage arrives, before you print parts B3 to B11.
+  Do the checks in section 5 when the stage arrives, before parts B3 to B11 are printed.
 - The mounts use the threaded holes of the three stage locks. Their thread (M2.5, M3) and depth are from the CAD model, not from a real stage.
 - The maker of the stage gives no limit for a tilt moment. The limit in the table above (the catalogue load at the edge of the table) is an assumption.
   Do the load test in section 5 when the stage arrives.
 - No part is printed or tested. The stiffness and lost-motion values in section 9 are estimates. A fit can make a second print of a small part necessary.
 - The webs of the couplings are 0.6 mm thick. They are strong enough for the torque, but a hard push from the side can break one. A spare prints in about 20 minutes.
-- The electronics are not tested together. Test the shield, one driver and one motor on the bench before you put the motors on the stage.
+- The electronics are not tested together. Test the shield, one driver and one motor on the bench before the motors go on the stage.
 - There are no limit switches. A wrong command can push the chip against the objective or a micrometer against its end. Refer to section 8.
-- This repository has no control program for design B. You send G-code by hand or with a sender program.
+- This repository has no control program for design B. G-code is sent by hand or with a sender program.
 - The motor listing on Amazon.ca was read on 2026-12-24. The other Amazon links are not checked.
 
 ## 2. Parts to buy
@@ -91,16 +82,16 @@ Not checked. These are the risks:
 | Part | Qty | Where | Note |
 |---|---|---|---|
 | XYZ stage LD40-LM | 1 | [eBay.ca item 287802404825](https://www.ebay.ca/itm/287802404825) | Checked 2026-12-24: C$94.57 + C$21.58 shipping (US$65.82 + US$15.02), from New Jersey, 30-day returns. Estimated delivery: January 6 to 18. Import fees can apply. This is the slowest part: order it first. |
-| | | [eBay.ca item 960320942653](https://www.ebay.ca/itm/960320942653) | Checked 2026-12-24: the same stage, US$65.72, from California, 30-day returns. Its pictures show the LM version. One page showed free shipping and delivery December 29 to January 4. A second page showed US$15.02 shipping and January 7 to 18. Look at the shipping before you buy. |
+| | | [eBay.ca item 960320942653](https://www.ebay.ca/itm/960320942653) | Checked 2026-12-24: the same stage, US$65.72, from California, 30-day returns. Its pictures show the LM version. One page showed free shipping and delivery December 29 to January 4. A second page showed US$15.02 shipping and January 7 to 18. Look at the shipping cost before the purchase. |
 | | | [Amazon B07D7N9GT6](https://www.amazon.com/dp/B07D7N9GT6) | The listing that Hacker Fab used (about US$125). Not checked. |
 | Motor 17HS08-1004S: NEMA 17, 1.8°, 1 A, 21.5 mm long, 140 g, shaft 5 × 20 mm with a flat | 3 (one pack of 3) | [Amazon.ca B091Y1GWNR](https://www.amazon.ca/dp/B091Y1GWNR) | Read on 2026-12-24: C$55.37 for the pack of 3, "Only 8 left in stock", sold by StepperOnline, sent by Amazon, delivery December 29, returns until January 31, 2027, import fees deposit included. The label on the motor shows P/N 17HS08-1004S. Shaft, flat, leads and weight agree with the data of the manufacturer. Body length: 20 mm on the listing, 21.5 mm maximum on the drawing; the CAD uses 21.5. One buyer measured a flat of 18 mm, not 16.5 mm: the parts accept the two values. |
-| Adapter: 5.5 × 2.1 mm jack to screw terminals | 0 or 1 | [DigiKey search: Adafruit 368](https://www.digikey.ca/en/products/result?keywords=adafruit%20368) | Only if you have none. It connects the 12 V plug to the shield. Stock and price not checked. |
-| 12 V power supply, 2 A or more, 5.5 × 2.1 mm plug | 0 or 1 | [Amazon B01GEA8PQA](https://www.amazon.com/dp/B01GEA8PQA) | Only if design A must stay connected. Design A uses the supply that you have. Not checked. |
+| Adapter: 5.5 × 2.1 mm jack to screw terminals | 0 or 1 | [DigiKey search: Adafruit 368](https://www.digikey.ca/en/products/result?keywords=adafruit%20368) | Only if none is in stock. It connects the 12 V plug to the shield. Stock and price not checked. |
+| 12 V power supply, 2 A or more, 5.5 × 2.1 mm plug | 0 or 1 | [Amazon B01GEA8PQA](https://www.amazon.com/dp/B01GEA8PQA) | Only if design A must stay connected. Design A uses the supply that is in stock. Not checked. |
 
 - Buy the LD40-**LM**. The LD40-RM is the mirror image: these parts do not fit it.
 - No screws to buy. The stage has M2.5 threads in its lock holes: the M2.5 countersunk kit (4 to 12 mm) has the four screws.
 
-## 3. Parts that you have
+## 3. Parts in stock
 
 | Part | Use |
 |---|---|
@@ -135,7 +126,7 @@ Material: PETG, 0.4 mm nozzle, layer height 0.2 mm.
 |---|---|---|---|---|
 | <img src="img/part_B1_riser.png" alt="B1_riser" width="150"> | [`B1_riser`](stl/B1_riser.stl) | 1 | 4 walls, 40 % | Holds the stage 60.2 mm above the bench, on three pads. Bolts to bar A. |
 | <img src="img/part_B2_chip_frame.png" alt="B2_chip_frame" width="150"> | [`B2_chip_frame`](stl/B2_chip_frame.stl) | 1 | 4 walls, 40 % | Cap on the table. Keeps three steel pins and the chip in position. |
-| <img src="img/part_B3_x_motor_mount.png" alt="B3_x_motor_mount" width="150"> | [`B3_x_motor_mount`](stl/B3_x_motor_mount.stl) | 1 | 4 walls, 40 % | X motor to the middle slide. You attach the motor on the bench. |
+| <img src="img/part_B3_x_motor_mount.png" alt="B3_x_motor_mount" width="150"> | [`B3_x_motor_mount`](stl/B3_x_motor_mount.stl) | 1 | 4 walls, 40 % | X motor to the middle slide. The motor is attached on the bench. |
 | <img src="img/part_B4_saddle.png" alt="B4_saddle" width="150"> | [`B4_saddle`](stl/B4_saddle.stl) | 1 | 4 walls, 40 % | Z motor and the plate of the Y motor to the top slide. 173 × 92 × 52 mm: it needs a bed of 256 mm (P1S, X1C). |
 | <img src="img/part_B5_coupling_thimble_half.png" alt="B5_coupling_thimble_half" width="150"> | [`B5_coupling_thimble_half`](stl/B5_coupling_thimble_half.stl) | 2 | 100 % | Collet on the thimble, and one web. X and Y. |
 | <img src="img/part_B6_coupling_shaft_half.png" alt="B6_coupling_shaft_half" width="150"> | [`B6_coupling_shaft_half`](stl/B6_coupling_shaft_half.stl) | 2 | 100 % | Hub on the motor shaft, and one web. X and Y. |
@@ -143,22 +134,22 @@ Material: PETG, 0.4 mm nozzle, layer height 0.2 mm.
 | <img src="img/part_B8_z_tube.png" alt="B8_z_tube" width="150"> | [`B8_z_tube`](stl/B8_z_tube.stl) | 1 | 100 % | Collet on the Z thimble. Its disc holds three steel pins. |
 | <img src="img/part_B9_z_cup.png" alt="B9_z_cup" width="150"> | [`B9_z_cup`](stl/B9_z_cup.stl) | 1 | 100 % | Hub on the Z motor shaft, one web, and three slots for the pins. |
 | <img src="img/part_B10_gauge.png" alt="B10_gauge" width="150"> | [`B10_gauge`](stl/B10_gauge.stl) | 1 | 100 % | Fork, 1 mm thick. Sets the position of B9 on the motor shaft. |
-| <img src="img/part_B11_y_motor_plate.png" alt="B11_y_motor_plate" width="150"> | [`B11_y_motor_plate`](stl/B11_y_motor_plate.stl) | 1 | 100 % | Plate of the Y motor. You attach the motor on the bench, then the plate to B4 from the front. |
+| <img src="img/part_B11_y_motor_plate.png" alt="B11_y_motor_plate" width="150"> | [`B11_y_motor_plate`](stl/B11_y_motor_plate.stl) | 1 | 100 % | Plate of the Y motor. The motor is attached on the bench, then the plate to B4 from the front. |
 
 - The web of B5, B6 and B9 is the first three layers. Layer height must be 0.2 mm, the first layer too. Do not use a raft or a brim on these parts.
 - B1 has a window in its right wall, 28 × 12 mm. A hex key or tweezers go through it to the screw position at the right rear.
 - B3: the slicer makes one bridge of 26 mm below the foot. This is correct.
 - B4 prints upside down. Its two beams are hollow: each has one small hole in a side wall.
-- You can print B1 and B2 now. They depend only on catalogue dimensions (base holes 32 × 32, table 40 × 40, height 65 mm).
+- B1 and B2 can be printed now. They depend only on catalogue dimensions (base holes 32 × 32, table 40 × 40, height 65 mm).
 - Print B3 to B11 after the checks in section 5.
 - B3, B4, B6, B9 and B11 are for the 17HS08-1004S motor. A different motor needs other files: change the motor values in `params.py`.
 - The motor plates are 6 mm thick. Do not make them thinner: the motor screws then go too far into the motor.
-- Print one B5 and one B7 first. Do the fit test in step 4 of section 6 before you print the other parts.
+- Print one B5 and one B7 first. Do the fit test in step 4 of section 6 before the other parts are printed.
 - The three steel pins of B8 go in holes of 1.95 mm. If the pins do not go in, open the holes with the pin vise and a 2 mm drill.
 
 ## 5. Checks on the real stage
 
-Do these with the caliper before you print B3 to B11. Put the stage on a flat surface.
+Do these with the caliper before B3 to B11 are printed. Put the stage on a flat surface.
 If a value is not in the range, change that value in `params.py`. Then build the parts and do the CAD checks again (section 10).
 
 | # | Measure | Expected | If different |
@@ -246,7 +237,7 @@ Tools: hex keys 1.5, 2 and 2.5 mm. The 2.5 mm key must have an L shape. Many scr
    - Hold B3 at the right of the stage. The foot points to the stage. The shelf is at the bottom.
    - Push it to the left. The collet goes on the X thimble. The foot goes on the face of the middle slide, where the lock plate was.
    - Attach with 2 × M2.5 × 10 countersunk screws. One screw is near the motor: put the long arm of the 1.5 mm key beside the motor, in the notch at the edge of the plate.
-   - Push the coupling to the stage until it stops. Push the lock ring to the finger tips of the collet until it is tight. You get to the ring from above and from the front.
+   - Push the coupling to the stage until it stops. Push the lock ring to the finger tips of the collet until it is tight. The ring is accessible from above and from the front.
    - Turn the coupling until the hole in its rim points to the front. Put an M3 × 6 set screw through this hole, into the hub. Tighten it lightly on the flat of the shaft.
    - Look from the side: the web near the motor must be inside the plate hole, about 1 mm from the round boss. It must not touch the motor.
 7. Saddle B4.
@@ -258,17 +249,17 @@ Tools: hex keys 1.5, 2 and 2.5 mm. The 2.5 mm key must have an L shape. Many scr
 8. Z tube.
    - Put the third ring B7 on the Z thimble. The end with the chamfer goes on first. Push it to the stage as far as it goes.
    - Put B8 through the large hole of the Z motor plate, collet first. Push it on the Z thimble until it stops.
-   - Pull the ring back on the collet, in the direction of the motor, until it is tight. You get to the ring from above and from the front.
+   - Pull the ring back on the collet, in the direction of the motor, until it is tight. The ring is accessible from above and from the front.
 9. Z motor (the motor with the cup B9). Put the cup through the large hole of the plate. Turn it until the three pins go into the three slots.
    Attach the motor with M3 × 8 screws from the stage side. Do not tighten. Turn the Z tube one full turn by hand. Then tighten.
    The X motor is in front of the screw at the lower front: use the short arm of the key there.
-10. Y coupling. Put the second coupling through the open end of the hood, collet first. Push it on the Y thimble until it stops. Push the lock ring to the finger tips until it is tight. You get to the ring from below and from the left.
+10. Y coupling. Put the second coupling through the open end of the hood, collet first. Push it on the Y thimble until it stops. Push the lock ring to the finger tips until it is tight. The ring is accessible from below and from the left.
 11. Y motor.
     - Put an M3 nut in each of the three slots at the end of the hood. Two slots are open at the top. One slot is open at the right side: hold this nut with a finger.
     - Put the motor shaft into the hub of the coupling: the flat points to the screw hole in the hub. Put B11 against the end of the hood.
     - Attach B11 with 3 × M3 × 12 from the front. Do not tighten. Turn the coupling one full turn. Then tighten.
     - Turn the coupling until the hole in its rim points to the left. Put an M3 × 6 set screw through this hole and tighten it lightly on the flat.
-12. Put B1 on the bench, against the front face of bar A. Attach it with 2 × M5 × 12 and T-nuts. The slots let you move it 2 mm to the left and right. Bar A must be free from 41 mm left to 41 mm right of the optical axis.
+12. Put B1 on the bench, against the front face of bar A. Attach it with 2 × M5 × 12 and T-nuts. The slots permit 2 mm of movement to the left and right. Bar A must be free from 41 mm left to 41 mm right of the optical axis.
 13. Chip frame B2. Put it on the table as a cap. The notch points to the front. Tighten the M3 × 6 set screw at the left lightly.
     Put a dowel pin in each of the three slots. Put the chip on the pins.
     The pins are loose. Lift the chip with tweezers at the notch. Do not turn the frame over.
@@ -281,7 +272,7 @@ Tools: hex keys 1.5, 2 and 2.5 mm. The 2.5 mm key must have an L shape. Many scr
 
 ## 7. Wiring and GRBL
 
-Do the steps in this order. Disconnect the 12 V supply before you put in or remove a driver or a motor plug.
+Do the steps in this order. Disconnect the 12 V supply before a driver or a motor plug is put in or removed.
 A driver can fail if a motor is disconnected while the power is on.
 
 1. Load GRBL 1.1 on the Arduino: <https://github.com/gnea/grbl>. The Arduino must be an Uno R3 or a copy of it (ATmega328P).
@@ -289,7 +280,7 @@ A driver can fail if a motor is disconnected while the power is on.
    A driver that is turned 180° fails when the power comes on.
    Do not install microstep jumpers: the driver then makes 8 microsteps (data of BigTreeTech).
 3. Connect 12 V to the power terminal of the shield. The supply has a 5.5 × 2.1 mm plug and the shield has screw terminals: use a jack-to-screw-terminal adapter.
-   Measure the polarity with the multimeter before you connect the shield: the shield has no protection against a wrong polarity.
+   Measure the polarity with the multimeter before the shield is connected: the shield has no protection against a wrong polarity.
    Do not cut the plug off: design A uses the same supply.
 4. Set the driver current. Do this with no motor connected. The 12 V supply and the USB cable must be connected.
    Measure Vref with the multimeter, from the metal top of the small adjustment screw to GND.
@@ -318,7 +309,7 @@ A driver can fail if a motor is disconnected while the power is on.
 
 - One microstep is 0.31 µm. One full step is 2.5 µm.
 - GRBL shows a position to 0.001 mm. Thus the display is less fine than one microstep.
-- The motor torque is 16 N·cm at 1 A, thus about 10 N·cm at 0.6 A. My estimate for a micrometer is 3 N·cm or less. This is not measured.
+- The motor torque is 16 N·cm at 1 A, thus about 10 N·cm at 0.6 A. The estimate for a micrometer is 3 N·cm or less. This is not measured.
 - The accuracy of the full stage is not measured. Measure it with the camera when the stage is in the stepper.
 - If an axis moves in the wrong direction, change `$3`.
 
@@ -347,7 +338,7 @@ The goal is accuracy. The first version of design B copied the Hacker Fab layout
 | The weight of a motor bent its mount. With a rigid coupler, this force goes into the micrometer. | Box beams and plates at 90° to each other. The couplings take the rest. | Motor sag 0.02 to 0.05 mm (estimate). Side force on the micrometer less than 0.1 N. |
 | The chip lay on a printed floor. A print is not flat: the chip tilts. | The chip lies on three steel pins. The pins lie on the machined table. | No plastic below the chip |
 | The stage base was on a flat printed face with four screws. This can bend the base. | Three pads, three screws. | The base cannot bend |
-| 13 new M2.5 screws | 4 screws from the kit that you ordered | No screw to buy |
+| 13 new M2.5 screws | 4 screws from the M2.5 kit in stock | No screw to buy |
 
 What this does not change:
 

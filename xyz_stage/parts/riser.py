@@ -1,7 +1,7 @@
 """Part B1. Riser: holds the stage at the correct height on the optical axis.
 
 It is a box tube that stands on the bench. Two ears at the rear bolt to the front face of bar A (M5).
-The front end is open: you get to the bottom of the four stage holes through it.
+The front end is open: it gives access to the bottom of the four stage holes.
 Each stage hole has a pocket for an M3 nut below the top plate. The pocket also takes the head of
 an M3 socket head screw. Thus the riser fits a stage with through holes and a stage with tapped holes.
 The stage stands on three small pads, not on the full top face. Three supports define a plane: the

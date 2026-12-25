@@ -199,7 +199,6 @@ def loads():
 
 
 def render(items, out):
-    import numpy as np
     import pyvista as pv
     out.mkdir(exist_ok=True)
     meshes = {}
@@ -215,21 +214,14 @@ def render(items, out):
         if name.startswith(("upright", "bar ")):
             mesh = mesh.clip_box((-200, 200, -200, 120, -1, 215), invert=False)
         meshes[name] = (colour, mesh)
-    labels = {"B1 riser": "B1 riser", "B3 X mount": "B3 X mount", "B4 saddle": "B4 saddle",
-              "motor X": "X motor", "motor Y": "Y motor", "motor Z": "Z motor", "B8 Z tube": "B8 Z tube",
-              "B9 Z cup": "B9 Z cup", "B6 shaft half X": "B5 + B6 coupling", "B6 shaft half Y": "B5 + B6 coupling",
-              "B2 chip frame": "B2 chip frame", "objective 10X": "objective", "stage: Z stage frame": "stage LD40-LM",
-              "B11 Y motor plate": "B11 plate"}
-    centre = {n: s.bounding_box().center() for n, _, s in items if n in labels}
     close = (-110, 160, -125, 90, 0, 200)
-    # name: (azimuth, elevation, bounds, labels). Azimuth 0 = camera in front; 90 = at the right.
+    # name: (azimuth, elevation). Azimuth 0 = camera in front; 90 = at the right. The pictures have no labels.
     # The angle views are isometric: the camera is 45 degrees to the side and 35.3 degrees above the horizon.
-    views = {"stage_angle": (45, ISO, close, True), "stage_left_angle": (-45, ISO, close, True),
-             "stage_rear_right": (135, ISO, close, False), "stage_rear_left": (-135, ISO, close, False),
-             "stage_front": (0, 0, close, False), "stage_right": (90, 0, close, False),
-             "stage_top": (None, None, close, False)}
+    views = {"stage_angle": (45, ISO), "stage_left_angle": (-45, ISO),
+             "stage_rear_right": (135, ISO), "stage_rear_left": (-135, ISO),
+             "stage_front": (0, 0), "stage_right": (90, 0), "stage_top": (None, None)}
     low = {n for n, _, s in items if s.bounding_box().max.Z < A.OBJ_TIP + 1 or n.startswith(("upright", "bar "))}
-    for view, (az, el, bounds, labelled) in views.items():
+    for view, (az, el) in views.items():
         p = pv.Plotter(off_screen=True, window_size=(1600, 1300), lighting="three lights")
         p.set_background("white")
         for name, (colour, mesh) in meshes.items():
@@ -242,11 +234,6 @@ def render(items, out):
                        smooth_shading=True, specular=0.2, ambient=0.25, diffuse=0.8)
             if edges.n_points:
                 p.add_mesh(edges, color="#15191f", line_width=1.0)
-        if labelled:
-            p.add_point_labels(np.array([(centre[n].X, centre[n].Y, centre[n].Z) for n in centre]),
-                               [labels[n] for n in centre], always_visible=True, font_size=22,
-                               shape_color="white", shape_opacity=0.9, text_color="black",
-                               show_points=False, margin=5)
         p.enable_anti_aliasing("ssaa")
         p.enable_parallel_projection()
         if az is None:
@@ -254,7 +241,7 @@ def render(items, out):
         else:
             p.view_xz()
             p.camera.azimuth, p.camera.elevation = az, el
-        p.reset_camera(bounds=bounds)
+        p.reset_camera(bounds=close)
         p.camera.zoom(1.2)
         p.screenshot(out / f"{view}.png")
         p.close()

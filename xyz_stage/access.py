@@ -2,7 +2,7 @@
 
     uv run python -m xyz_stage.access
 
-1. Paths. Each part moves back from its position, along the direction in which you install it.
+1. Paths. Each part moves back from its position, along the direction in which it is installed.
    It must not touch a part that is installed before it. The order is that of the README, section 6.
 2. Keys. An L key (ISO 2936) must go into each screw, and its handle must turn 70 degrees or more.
    A hex key needs 60 degrees. The arm in the screw is the long arm, but for two cases: the short arm.

@@ -26,7 +26,7 @@ The build writes `assembly/private/` only if the file `vendor/projector.brep` is
 
 Each folder contains two files:
 
-- `stepper.step`: open it in FreeCAD, Fusion or Onshape. You can measure each distance there.
+- `stepper.step`: open it in FreeCAD, Fusion or Onshape. Each distance can be measured there.
 - `stepper.glb`: open it in MeshLab or a web 3D viewer. Use it only to look.
 
 ## Look at the model in a browser
