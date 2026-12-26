@@ -174,6 +174,17 @@ Two programs do a quick test of the light path from the Mac. They do not move th
 The Mac sees the projector as a second display with the name "DLP PICO 4K" (HDMI to the side board).
 The camera is a ZWO ASI174MM on USB. Use the square USB 3.0 socket of the camera, not the ST4 socket.
 
+Connections to the Mac: the full machine needs three connections at the same time.
+
+| Device | Cable |
+|---|---|
+| Projector picture | HDMI |
+| Camera | USB |
+| Pico 2 of the stage | Micro-USB data cable |
+
+A Mac with two USB-C ports has no port for each device. Use a USB-C adapter with an HDMI port and a USB port for two of the devices. Connect the third device to the second port of the Mac. Then no port is free for the charger, so charge the Mac before a long session, or use an adapter that also has a power input.
+The USB cable of the projector (section 6) is necessary only when you set the LED current. Disconnect a different device for that time.
+
 The camera program needs the ZWO camera library. It is not in this repository.
 
 1. Download the "ASI Camera SDK" from https://www.zwoastro.com/software/product-sdk/.

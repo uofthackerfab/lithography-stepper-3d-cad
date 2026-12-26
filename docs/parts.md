@@ -54,8 +54,8 @@ Print one of each file unless the table gives a different quantity.
 | `07_chip_holder` | 1 | Holds the chip on the micro-manipulator. | Any |
 | `08_stage_base` | 1 | Locates the micro-manipulator stand below the objective. | Any |
 | `09_side_board_holder` | 1 | Holds the TI side board (HDMI) above the main board. | Any |
-| `10_ball_joint_plates_x8` | 1 | Eight ball joint plates of the micro-manipulator on one bed. Six are necessary. They replace the six plate PCBs. Use a 0.2 mm nozzle. Not tested with that nozzle. | Any |
-| `11_ball_alignment_discs_x4` | 1 | Four ball alignment discs for the rod press tool, 0.6 mm thick. Two are necessary. They replace the disc PCBs. Use a 0.2 mm nozzle. Not tested. | Any |
+| `10_ball_joint_plates_x8` | 1 | Eight ball joint plates of the micro-manipulator on one bed. Six are necessary. They replace the six plate PCBs. Use a 0.2 mm nozzle. Not tested with that nozzle. The plate PCBs were ordered on 2026-12-23 (see `pcb/README.md`). Use this print only as a spare. | Any |
+| `11_ball_alignment_discs_x4` | 1 | Four ball alignment discs for the rod press tool, 0.6 mm thick. Two are necessary. They replace the disc PCBs. Use a 0.2 mm nozzle. Not tested. The disc PCBs (0.8 mm) were ordered on 2026-12-23 (see `pcb/README.md`). Use this print only as a spare. | Any |
 
 "Any" means PLA or PETG of any colour.
 One 1 kg spool of matte black PETG is sufficient for all parts. This is the simplest selection.
