@@ -29,7 +29,7 @@ The test piece (`00_test_piece.stl`) is optional. It has holes of 30.6, 30.7 and
 
 ## Assemble the lens tubes (possible before the printed parts arrive)
 
-![Section view of the two tube assemblies](img/tubes_now_section.png)
+![Section view of the two tube assemblies](img/assembly/tubes_now_section.png)
 
 Each lens tube contains a retaining ring. This is a thin threaded ring with two notches. Turn it with a fingertip or a pen.
 
@@ -80,7 +80,7 @@ CAUTION: The frame falls to the rear if it tilts more than approximately 13°. D
 
 Install the parts from the top to the bottom. Tighten the frame screws only after all tubes align.
 
-1. Prepare the projector. The Hacker Fab V2.1 build page shows a photo of each step (see [RESOURCES.md](../RESOURCES.md)).
+1. Prepare the projector. The Hacker Fab V2.1 build page shows a photo of each step (see [resources.md](resources.md)).
    1. Disconnect all cables. Make a photo before each step.
    2. Remove the four poles and the top board.
    3. Remove the side board and the cover.
@@ -89,7 +89,7 @@ Install the parts from the top to the bottom. Tighten the frame screws only afte
 
    Keep the LED block, the heat sinks, the red board at the mirror chip and the two flat cables on the engine.
 
-   ![Projector from below. The round disc on the square flange is the lens mount.](img/projector_lens_mount.png)
+   ![Projector from below. The round disc on the square flange is the lens mount.](img/assembly/projector_lens_mount.png)
 
    The lens mount is the square flange with the round disc. The four screws are at its corners. The red line is the optical axis.
 
@@ -134,7 +134,7 @@ The program `tools/projector/projector.py` sends USB commands to the projector f
 
 Status on 2026-12-10: tested on the real projector (firmware 4.5.0). The level changed from 1023 to 150, and the picture became darker. The level was still 150 after `SW1` off and on, and after a restart with the 19 V plug disconnected.
 
-CAUTION: The factory level is 1023 (approximately 4 A). The UV LED board cannot take this current. Set level 150 and read it back after a restart before you install the UV LED board. The projector keeps the level, but TI does not document this. Read the level again after a firmware change or a fault.
+CAUTION: The factory level is 1023 (approximately 4 A). The UV LED board cannot take this current. Set level 150 and read it back after a restart before the UV LED board is installed. The projector keeps the level, but TI does not document this. Read the level again after a firmware change or a fault.
 
 1. Point the loose fan at the heat sinks.
 2. With power off, connect a micro-USB data cable from `J2` of the main board to the Mac.
@@ -183,7 +183,7 @@ Connections to the Mac: the full machine needs three connections at the same tim
 | Pico 2 of the stage | Micro-USB data cable |
 
 A Mac with two USB-C ports has no port for each device. Use a USB-C adapter with an HDMI port and a USB port for two of the devices. Connect the third device to the second port of the Mac. Then no port is free for the charger, so charge the Mac before a long session, or use an adapter that also has a power input.
-The USB cable of the projector (section 6) is necessary only when you set the LED current. Disconnect a different device for that time.
+The USB cable of the projector (section 6) is necessary only to set the LED current. Disconnect a different device for that time.
 
 The camera program needs the ZWO camera library. It is not in this repository.
 

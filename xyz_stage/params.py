@@ -35,7 +35,8 @@ THIMBLE_OUT_RANGE = (21.0, 26.4)         # the design is checked for this range
 PIN_D = 2.0                              # steel dowel pins 2 x 8. The chip lies on three of them: no plastic below the chip
 PIN_LEN = 8.0
 RIM = old_holder.DEPTH                   # the rim of the chip frame is this much above the pins, same as part 07
-FLOOR = 1.8                              # floor of the chip frame; the pins are 0.2 above it
+FLOOR = 1.0                              # floor of the chip frame: its top is at the centre line of the pins, 1.0 below the chip.
+                                         # The floor is a bridge in the print: it can sag 1.0 and not touch the chip.
 SKIRT = 2.4                              # the chip frame goes this far down the sides of the table
 CHIP_TOP = A.CHIP_TOP                    # 134.7: chip surface above the bench. The optics do not move.
 FOCUS_Z = 7.0                            # Z position at focus, from the low end. 3 mm of travel stay above it.

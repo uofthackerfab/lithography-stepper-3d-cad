@@ -18,6 +18,11 @@ Screw access. A hex key must go straight into each screw:
 
 Coordinates: frame H (refer to hf.py), as drawn in the file. B3 moves with group "x", B4 with group "y".
 Each motor plate has a large centre hole and 3.8 mm screw holes: the motor can move 0.4 mm in its plate.
+
+Finish (refer to cad/finish.py): B3 and B4 have round outer corners, chamfers on their rims, and fillets at the
+inner corners that carry the weight of a motor. No edge changes at a face that touches the stage, a motor or B11,
+at the slot of a nut, or at the path of a screw head.
+B11 has no finish: its two large faces touch B4 and the motor.
 """
 import math
 
@@ -28,6 +33,7 @@ from cad.shapes import box, cone, cyl, prism_z
 from .. import hf
 from .. import layout as L
 from .. import params as Q
+from ..finish import finish
 
 K = Q.MOTOR_HOLES / 2
 H2 = Q.MOTOR / 2
@@ -49,6 +55,7 @@ RIB = (-60.0, -46.0, -24.0)  # rib on the shelf, from the plate to the second we
 X_PLATE_TOP = 12.6           # the lock ring of the Z tube moves 1 mm above the plate
 X_PLATE_Y = 12.6             # the motor starts at 12.95. Left of this the plate is low: the key for the foot screw goes above it.
 KEY = 4.5                    # hole for a 2.5 mm hex key
+ALL = (-200.0, 200.0)        # a range that includes the full part
 
 # --- B4 ---
 S_PRINT = (180, 0, 0)        # upside down: the top face is on the bed. No support.
@@ -76,6 +83,7 @@ Y_PLATE_X = -0.5             # -x edge of B11
 Y_SCREWS = ((7.5, 36.5), (45.0, 36.5), (3.75, -2.0))   # (x, z) of the three M3 x 12 screws of B11 [H]
 Y_PRINT = (90, 0, 0)         # B11 flat on the bed
 NUT = 5.7                    # slot for an M3 nut (5.5 across flats)
+HEAD = (5.6, 3.0)            # M3 socket head: diameter, height
 SLOT = 16.0                  # slot for the Z thimble (13.25)
 
 
@@ -142,7 +150,14 @@ def x_mount():
         part -= _m25(xb, FACE, hy, hz)
     part -= cyl("x", 6.0, xf, xp, *X_HOLES[0])                         # notch in the plate edge for the key of the foot screw
     part -= cyl("x", KEY, RIB[1], -38.0, y - K, z - K)                 # key hole to the motor screw at the lower left
-    return part
+    keep = [(FACE - 0.05, FACE + 0.05, *ALL, *ALL),                    # the face on the middle slide
+            (xf - 0.05, xf + 0.05, y - H2, y + H2, z - H2, z + H2)]    # the face of the motor
+    top = X_LOW + SHELF_T
+    fillets = [(xp - 0.1, -37.9, X_Y0 + WEB_T - 0.1, y_end + 0.1, top - 0.05, top + 0.05),          # walls on the shelf
+               (xf, xp + 0.1, X_Y0 + WEB_T - 0.1, X_Y0 + WEB_T + 0.1, top, -7.9),                   # first web to the plate
+               # Second web to the foot. The first web gets no fillet there: the head of a foot screw is 0.3 from it.
+               (xb - 0.1, xb + 0.1, X_Y1 - WEB_T - 0.1, X_Y1 - WEB_T + 0.1, -4.1, X_TOP + 0.1)]
+    return finish(part, "z", keep, fillets)
 
 
 def saddle():
@@ -196,7 +211,42 @@ def saddle():
     # The lower slot is 2.2 long and almost upright: it sets the position to the left and right.
     for p, q in zip(Z_HOLES_F, Z_HOLES_H):
         part -= _m25_slot(-25.52, FACE, p, q, -40.0)
-    return part
+    keep = [(FACE - 0.05, FACE + 0.05, *ALL, *ALL),                            # the faces on the stage
+            (zf - 0.05, zf + 0.05, zy - H2, zy + H2, zz - H2, zz + H2),        # the face of the Z motor
+            (*ALL, yp - 0.05, yp + 0.05, *ALL)]                                # the faces that B11 goes on
+    # The nuts of the B11 screws: the corners at the open end of a slot stay sharp.
+    keep += [(sx - NUT / 2, sx + NUT / 2, yp - 5.6, yp - 2.8, sz - NUT / 2, sz + NUT / 2) for sx, sz in Y_SCREWS]
+    # The path of the head and of the key to each screw of the Z wall: no round goes into it.
+    keep += [(-40.05, -25.5, min(p[0], q[0]) - 2.8, max(p[0], q[0]) + 2.8, min(p[1], q[1]) - 2.8, max(p[1], q[1]) + 2.8)
+             for p, q in zip(Z_HOLES_F, Z_HOLES_H)]
+    roof = TOP - ROOF_T
+    fillets = [(BACK - 0.1, BACK + 0.1, Z_BEAM[1] - 0.1, Z_BEAM[1] + 0.1, LOW, TOP),       # Z beam to the back wall
+               (zp - 0.1, zp + 0.1, Z_BEAM[1] - 0.1, Z_BEAM[1] + 0.1, LOW, TOP),           # Z beam to its motor plate
+               (LEG[0] - 0.1, LEG[0] + 0.1, y1 - 0.1, y1 + 0.1, Y_BEAM_LOW, TOP),          # hood wall to the Y beam
+               (LEG[0] - 0.1, LEG[0] + 0.1, yp - END - 0.1, yp - END + 0.1, Y_BEAM_LOW, TOP),      # hood wall to the frame
+               (LEG[1] - 0.1, yx + H2, y1 - 0.1, yp - END - 0.5, roof - 0.05, roof + 0.05)]        # roof to its walls
+    return finish(part, "-z", keep, fillets)
+
+
+def x_hardware():
+    """Screws on B3 (not printed), in the frame of the part: [(name, solid)]. The check of the finish uses them."""
+    y, z = hf.X_AXIS
+    xp, xb = L.X_FACE + Q.PLATE_T, FACE - FOOT_T
+    out = [("head of a motor screw", cyl("x", HEAD[0], xp, xp + HEAD[1], y + du, z + dv)) for du in (-K, K) for dv in (-K, K)]
+    for hy, hz in X_HOLES:      # the head in its countersink, and 3 mm of space for the head in front of the hole
+        out.append(("foot screw", cyl("x", Q.M25_HEAD, xb - 3.0, xb, hy, hz) + cone("x", Q.M25_HEAD, Q.M25_HOLE, xb, xb + SINK, hy, hz)))
+    return out
+
+
+def saddle_hardware():
+    """Screws and nuts on B4 (not printed), in the frame of the part: [(name, solid)]."""
+    zy, zz = hf.Z_AXIS
+    zp, yp = L.Z_FACE + Q.PLATE_T, L.Y_FACE - Q.PLATE_T
+    out = [("head of a motor screw", cyl("x", HEAD[0], zp, zp + HEAD[1], zy + du, zz + dv)) for du in (-K, K) for dv in (-K, K)]
+    out.append(("head of the screw of the top slide", cyl("x", HEAD[0], FACE - 4.0 - HEAD[1], FACE - 4.0, *S_M3)))
+    # The nut of each B11 screw pulls on the wall between its slot and B11. 6.4: the nut across its corners.
+    out += [("nut of a B11 screw", cyl("y", 6.4, yp - 5.2, yp - 2.8, sx, sz)) for sx, sz in Y_SCREWS]
+    return out
 
 
 def y_plate():

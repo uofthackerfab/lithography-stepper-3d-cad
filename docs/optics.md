@@ -13,7 +13,7 @@ Status of each value: [V] verified, [E] estimate, [U] unknown.
 
 ## Ray diagram
 
-![Ray diagram from the mirror chip to the chip](img/optics_rays.png)
+![Ray diagram from the mirror chip to the chip](img/optics/optics_rays.png)
 
 *Ray diagram of light path 1, projector to chip, seen from the side.*
 
@@ -36,7 +36,7 @@ The three pictures below have no text in them. The table below each picture name
 
 ### View 1: two mirrors
 
-![Two mirrors, the light cones from their corners, and their images](img/optics_3d.png)
+![Two mirrors, the light cones from their corners, and their images](img/optics/optics_3d.png)
 
 *View 1. Two mirrors, with a cone of light from each corner. Projector to chip, and chip to camera.*
 
@@ -67,7 +67,7 @@ The three pictures below have no text in them. The table below each picture name
 
 ### View 2: chip close-up
 
-![The images of the two mirrors on the chip](img/optics_3d_chip.png)
+![The images of the two mirrors on the chip](img/optics/optics_3d_chip.png)
 
 *View 2. The same light, where it meets the chip. The picture is approximately 1.5 mm wide.*
 
@@ -85,7 +85,7 @@ The three pictures below have no text in them. The table below each picture name
 
 ### View 3: whole image
 
-![Light cones from five points](img/optics_3d_field.png)
+![Light cones from five points](img/optics/optics_3d_field.png)
 
 *View 3. Cones of light from five points of the complete mirror chip and of the camera sensor.*
 
@@ -117,7 +117,7 @@ Open the 3D viewer ([assembly.md](assembly.md)) to turn the model with the mouse
 
 ## Real size of two mirrors
 
-![From the mirror chip to two mirrors to their images](img/optics_pixels.png)
+![From the mirror chip to two mirrors to their images](img/optics/optics_pixels.png)
 
 *From left to right: the mirror chip, a zoom on two adjacent mirrors, their light on the chip, and the same as a graph.*
 
@@ -159,7 +159,7 @@ Each simulation shows one effect. The objective is a perfect lens in all of them
 
 ### 1. The image of one point (Airy pattern)
 
-![Airy pattern](img/optics_sim_1_airy.png)
+![Airy pattern](img/optics/optics_sim_1_airy.png)
 
 - Light is a wave. An objective cannot bring it to a perfect point.
 - One point of light makes a small disc with weak rings around it. This is the Airy pattern.
@@ -168,7 +168,7 @@ Each simulation shows one effect. The objective is a perfect lens in all of them
 
 ### 2. Narrow lines lose contrast
 
-![Lines of 1 to 4 mirrors](img/optics_sim_2_lines.png)
+![Lines of 1 to 4 mirrors](img/optics/optics_sim_2_lines.png)
 
 - Each point of the pattern becomes one Airy disc. The discs of adjacent lines overlap.
 - Contrast is the difference between the bright lines and the dark spaces. 100 % is perfect.
@@ -177,7 +177,7 @@ Each simulation shows one effect. The objective is a perfect lens in all of them
 
 ### 3. Focus
 
-![Contrast against focus](img/optics_sim_3_focus.png)
+![Contrast against focus](img/optics/optics_sim_3_focus.png)
 
 - When the chip is too high or too low, each disc becomes larger and the contrast goes down.
 - Narrow lines are the most sensitive. At 6 µm of error, lines of 2 mirrors have less than half of their contrast.
@@ -186,7 +186,7 @@ Each simulation shows one effect. The objective is a perfect lens in all of them
 
 ### 4. A full pattern, and the resist
 
-![Test pattern](img/optics_sim_4_pattern.png)
+![Test pattern](img/optics/optics_sim_4_pattern.png)
 
 - The resist is modelled as a switch: it is exposed where the light is more than half of full brightness.
 - Corners become round.
@@ -196,7 +196,7 @@ Each simulation shows one effect. The objective is a perfect lens in all of them
 
 ### 5. Exposure dose changes the line width
 
-![Line width against dose](img/optics_sim_5_dose.png)
+![Line width against dose](img/optics/optics_sim_5_dose.png)
 
 - The edge of a line is a slope of light, not a step. More dose moves the exposed edge outward.
 - Each line width has its correct dose. A dose that is correct for wide lines is too small for narrow lines.

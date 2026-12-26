@@ -10,7 +10,7 @@ The frame, the optics and the projector do not change.
 |---|---|
 | Stage | ToAuto LD40-LM. Table 40 × 40 mm. X and Y ± 6.5 mm, Z 10 mm. |
 | Motors | Three 17HS08-1004S (NEMA 17, 1.8°, 21.5 mm long, 140 g). Design A keeps its three motors. |
-| Control | Arduino, CNC Shield V3 and TMC2209 drivers, with GRBL. All are in stock. |
+| Control | CNC Shield V3 and TMC2209 drivers, in stock. The controller board in stock is an STM32 Nucleo-F446RE, not an Arduino: refer to section 7. |
 | Mounts and couplings | Own design, made for accuracy. Refer to section 9. The stage stays as the maker assembled it: only its three locks come off. |
 | Screws | All from stock. No screw to buy. |
 | Chip surface | 134.7 mm above the bench, on the optical axis. Same as design A. |
@@ -35,7 +35,7 @@ The pictures of the full stepper show the public model: the projector is a simpl
 
 ## 1. Status
 
-The design is complete in CAD. It is not tested on hardware: the stage and the motors are not bought, and no part is printed.
+The design is complete in CAD. It is not tested on hardware. The stage and the motors were bought on 2026-12-25. No part is printed.
 
 Checked in CAD (`uv run --with pyvista python -m xyz_stage.assembly` and `uv run python -m xyz_stage.access`):
 
@@ -50,6 +50,14 @@ Checked in CAD (`uv run --with pyvista python -m xyz_stage.assembly` and `uv run
 - No part touches a lock ring in its tight position. This is correct for a thimble of 13.25 mm and for a thimble of 13.0 mm:
   on the smaller thimble the ring goes 1.1 mm farther.
 - All four sides of each motor are free for its leads.
+- B1 to B4 have a finish: round corners, fillets and chamfers (`uv run python -m xyz_stage.finish`).
+  No round or chamfer is at a face that touches the stage, a motor, the chip or B11: these faces are the same as before the finish.
+  No round, chamfer or fillet is nearer than 0.3 mm to a screw head or a nut.
+  The face of B1 on the bench keeps its full width. The face of B1 on bar A has a chamfer of 0.5 mm on its rim:
+  this face is on the bed in the print, and the first layer of a print is wider than the model.
+  With the chamfer, the first layer cannot hold B1 off the bench.
+  Each fillet is 1.0 mm or more from all other parts at the 19 positions.
+- Each print file is one closed body. No file has a face that needs support: the longest bridge is 32 mm (the floor of B2).
 - The load of the motors, mounts and couplings on the slides. The catalogue load of the stage is 19.2 N (about 2 kg) at the centre of the table.
 
   | Slide | Added weight | Tilt moment | The same as 19.2 N at this distance from the centre |
@@ -75,7 +83,7 @@ Checked in the data of the manufacturers (read 2026-12-25):
 - Driver TMC2209 (BigTreeTech): 8 microsteps with no jumpers. RMS current = Vref ÷ 1.41. Factory setting: about 1.2 V.
 - Stage (catalogue drawing): the base has four holes for M3 countersunk screws. The factory model shows a flat step for socket head screws (check 13). The Z thimble is 45.5 mm out at the low end of Z.
   The X and Y thimbles are 23 mm out from the edge of the table.
-- The parts list of the project has the Arduino, the CNC Shield V3, four TMC2209 V1.3, the 12 V supply, jumper wires, and all screws, nuts and pins.
+- The parts list of the project has the CNC Shield V3, four TMC2209 V1.3, the 12 V supply, jumper wires, and all screws, nuts and pins. No Arduino is in stock: refer to section 7.
 
 Not checked. These are the risks:
 
@@ -102,6 +110,8 @@ Not checked. These are the risks:
 
 ## 2. Parts to buy
 
+Bought on 2026-12-25: the stage (eBay item 960320942653) and the pack of three motors. The table keeps the data of the listings as they were read.
+
 | Part | Qty | Where | Note |
 |---|---|---|---|
 | XYZ stage LD40-LM | 1 | [eBay.ca item 287802404825](https://www.ebay.ca/itm/287802404825) | Checked 2026-12-24: C$94.57 + C$21.58 shipping (US$65.82 + US$15.02), from New Jersey, 30-day returns. Estimated delivery: January 6 to 18. Import fees can apply. This is the slowest part: order it first. |
@@ -118,7 +128,8 @@ Not checked. These are the risks:
 
 | Part | Use |
 |---|---|
-| Arduino, USB-B cable and CNC Shield V3 | Controller, with GRBL 1.1. Design A does not use them. The Arduino must be an Uno R3 or a copy of it. |
+| CNC Shield V3 | Carries the three drivers. Design A does not use it. |
+| STM32 Nucleo-F446RE | Controller board. No Arduino is in stock. Refer to section 7. |
 | TMC2209 V1.3 drivers (pack of 4) | Three are necessary. Design A does not use them. |
 | 12 V power supply | Motor power. Design A uses it too. |
 | Jumper wires with a female end, 12 | Solder one to each motor lead. The female end goes on a pin of the shield. |
@@ -161,6 +172,13 @@ Material: PETG, 0.4 mm nozzle, layer height 0.2 mm.
 
 - The web of B5, B6 and B9 is the first three layers. Layer height must be 0.2 mm, the first layer too. Do not use a raft or a brim on these parts.
 - B1 has a window in its right wall, 28 × 12 mm. A hex key or tweezers go through it to the screw position at the right rear.
+- B1 to B4 have round corners, fillets at inner corners, and chamfers on their rims.
+  The edges at the faces that touch the stage, a motor, the chip or B11 are sharp: do not change them.
+- B2 prints upside down: its top face is on the bed. The floor below the chip is a bridge, 32 mm long and 1.4 mm above the bed.
+  The floor has two channels through the pin slots, 0.2 mm deep. They are correct: the first layer of the bridge is then
+  straight strips, and each slot gets straight rims.
+  Check on the stage (assembly step 13): each pin lies on the table. Push one end of a pin down: the other end must not lift.
+  Put a steel rule on two pins: the rule must not touch the floor. The model has 1.0 mm between the rule and the floor.
 - B3: the slicer makes one bridge of 26 mm below the foot. This is correct.
 - B4 prints upside down. Its two beams are hollow: each has one small hole in a side wall.
 - B4 has two slots for the M2.5 screws of the Z column. The upper slot is 0.75 mm long and the lower slot is 2.2 mm long.
@@ -296,7 +314,8 @@ Tools: hex keys 1.5, 2 and 2.5 mm. The 2.5 mm key must have an L shape. Many scr
     - Turn the coupling until the hole in its rim points to the left. Put an M3 × 6 set screw through this hole and tighten it lightly on the flat.
 12. Put B1 on the bench, against the front face of bar A. Attach it with 2 × M5 × 12 and T-nuts. The slots permit 2 mm of movement to the left and right. Bar A must be free from 41 mm left to 41 mm right of the optical axis.
 13. Chip frame B2. Put it on the table as a cap. The notch points to the front. Tighten the M3 × 6 set screw at the left lightly.
-    Put a dowel pin in each of the three slots. Put the chip on the pins.
+    Put a dowel pin in each of the three slots. Each pin must lie on the table: push one end down, the other end must not lift.
+    Put the chip on the pins.
     The pins are loose. Lift the chip with tweezers at the notch. Do not turn the frame over.
 
 - To remove a coupling of X or Y: push the lock ring back to the thin part of the collet.
@@ -306,6 +325,14 @@ Tools: hex keys 1.5, 2 and 2.5 mm. The 2.5 mm key must have an L shape. Many scr
 ![View from above, optics hidden](img/stage_top.png)
 
 ## 7. Wiring and GRBL
+
+Controller board: steps 1 to 7 are for an Arduino Uno R3 with GRBL 1.1. No Arduino is in stock. The board in stock is an STM32 Nucleo-F446RE.
+
+- grblHAL has a pin map for this board with the CNC Shield V3 (`BOARD_PROTONEER_3XX`): <https://github.com/grblHAL/STM32F4xx>.
+- The pins of the Nucleo give 3.3 V. The shield gives the drivers a logic supply of 5 V.
+  A TMC2209 with a logic supply of 5 V reads a high level only above 3.5 V (0.7 × the supply, data sheet). Thus the drivers must get a logic supply of 3.3 V.
+- The steps for this change are not written and not tested. Do not put the shield on the Nucleo before they are.
+- The Nucleo connects with a USB Mini-B cable.
 
 Do the steps in this order. Disconnect the 12 V supply before a driver or a motor plug is put in or removed.
 A driver can fail if a motor is disconnected while the power is on.
@@ -374,6 +401,8 @@ The goal is accuracy. The first version of design B copied the Hacker Fab layout
 | The chip lay on a printed floor. A print is not flat: the chip tilts. | The chip lies on three steel pins. The pins lie on the machined table. | No plastic below the chip |
 | The stage base was on a flat printed face with four screws. This can bend the base. | Three pads, three screws. | The base cannot bend |
 | 13 new M2.5 screws | 4 screws from the M2.5 kit in stock | No screw to buy |
+| The chip frame B2 did not print without support: its skirt was 2.6 mm above the bed. The face that lies on the table was a bridge of 40 mm. The chip was only 0.2 mm above the floor: a floor that sags 0.2 mm touches the chip. | B2 prints upside down. The floor is 1.0 mm below the chip. The rim of the chip pocket has a chamfer of 0.4 mm. Two channels of 0.2 mm go through the pin slots. | No support. The face on the table is a top face of the print: it is flat. The floor can sag 1.0 mm before it touches the chip. The slots have straight rims: a rough rim cannot hold a pin above the table. |
+| The mounts had sharp inner corners where the beams and plates of the motors join. A print breaks first at a sharp inner corner. All outer edges were sharp. | Fillets of 1.5 mm at these inner corners. Round outer corners of 2 mm. Chamfers on the outer rims, and on the rim that is on the bed. | Stronger joints. No lip of the first layer on the chamfered rims. No face that touches the stage or a motor is changed, and no seat of a screw head or a nut. |
 
 Position of the X and Y thimbles: the catalogue drawing and the factory model (23 mm) do not agree with the Hacker Fab model (26 mm).
 An earlier version had couplings of a fixed length, made for 26 mm. With the thimbles at 23 mm, the couplings then touch B3, B4 and a stop of the stage.
@@ -400,6 +429,7 @@ Why M2.5: it is the thread of the lock holes in the stage. The first version nee
 | `build.py` | Writes the STL files |
 | `access.py` | Checks that each part can go to its position, that an L key can go into each screw and turn, and that a finger can get to each lock ring |
 | `factory.py` | Compares the design with the factory model of the stage. Says where to get the file. |
+| `finish.py` | Check of the round corners, fillets and chamfers of B1 to B4: it compares each part with its shape before the finish, at 19 positions, and with its screw heads and nuts. The tool that makes the finish is [`cad/finish.py`](../cad/finish.py). |
 | `vendor/full_design.step` | Hacker Fab model. Not in git. |
 | `vendor/seln_ld40_lm.stp` | Factory model of the stage (SELN LD40-LM). Not in git. |
 
@@ -417,6 +447,10 @@ uv run python -m xyz_stage.access
 
 ```bash
 uv run python -m xyz_stage.factory
+```
+
+```bash
+uv run python -m xyz_stage.finish
 ```
 
 ```bash

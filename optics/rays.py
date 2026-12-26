@@ -2,7 +2,7 @@
 
 Run from the repository root:  uv run --with optiland --with pyvista python -m optics.rays
 
-Output: viewer/rays.json (the 3D viewer shows it), docs/img/optics_3d.png, optics_3d_chip.png, optics_3d_field.png.
+Output: viewer/rays.json (the 3D viewer shows it), docs/img/optics/optics_3d.png, optics_3d_chip.png, optics_3d_field.png.
 
 Path 1, projector to chip: mirror chip -> cube (straight through) -> objective -> chip.
 Path 2, chip to camera:    chip -> objective -> cube (reflected to the rear) -> camera sensor.
@@ -169,9 +169,9 @@ if __name__ == "__main__":
         "chip": [0, 0, round(A.CHIP_TOP, 3)], "views": views}))
     print("viewer/rays.json")
 
-    img = ROOT / "docs" / "img"
+    img = ROOT / "docs" / "img" / "optics"
     picture(views[0]["paths"], img / "optics_3d.png")
     picture(views[0]["paths"], img / "optics_3d_chip.png", bounds=(-0.5, 0.5, -0.8, 0.8, A.CHIP_TOP, A.CHIP_TOP + 1.2),
             view=(62, 30), zoom=1.0, size=(1500, 1100))
     picture(views[1]["paths"], img / "optics_3d_field.png")
-    print("docs/img/optics_3d.png, optics_3d_chip.png, optics_3d_field.png")
+    print("docs/img/optics/optics_3d.png, optics_3d_chip.png, optics_3d_field.png")

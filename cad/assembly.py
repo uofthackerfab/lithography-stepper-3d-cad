@@ -3,7 +3,7 @@
 Run from the repository root:  uv run --with pyvista python -m cad.assembly
 
 Output: assembly/public/ (simple projector), assembly/private/ (real projector, not in git),
-        docs/img/assembly_*.png (front, back, left, right, top, angle, labelled)
+        docs/img/assembly/assembly_*.png (front, back, left, right, top, angle, labelled)
 Axes: x = right, y = rear, z = up. The optical axis is x = y = 0. The table is z = 0.
 """
 from itertools import combinations
@@ -211,7 +211,7 @@ def main():
     write(items, ROOT / "assembly" / "public")              # simple projector model: can be shared
     if real is not items:
         write(real, ROOT / "assembly" / "private")           # manufacturer's projector model: do not share
-    render(real, ROOT / "docs" / "img")
+    render(real, ROOT / "docs" / "img" / "assembly")
     return 1 if bad else 0
 
 

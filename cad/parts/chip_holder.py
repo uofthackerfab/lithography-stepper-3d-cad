@@ -1,5 +1,10 @@
-"""Part 7. Chip holder: plate on the top face of the end effector. The chip stands 0.1 mm above the plate."""
+"""Part 7. Chip holder: plate on the top face of the end effector. The chip stands 0.1 mm above the plate.
+
+Finish, version 2 (refer to cad/finish.py): a chamfer on the outer rim of the top face.
+The face on the end effector and the chip pocket do not change.
+"""
 from .. import params as P
+from ..finish import finish
 from ..shapes import box, cone, cyl
 
 PRINT_ROT = (0, 0, 0)
@@ -19,4 +24,6 @@ def build():
     for x, y in P.EE_HOLES:                            # M3 countersunk, heads under the chip
         part -= cyl("z", P.M3_HOLE, 0, T, x, y)
         part -= cone("z", P.M3_HOLE, 6.6, floor - 1.6, floor, x, y)
-    return part
+    keep = [(-99, 99, -99, 99, -0.05, 0.05),                           # the face on the end effector
+            (-c, c, -c, c, floor, T)]                                  # the chip pocket
+    return finish(part, "z", keep)

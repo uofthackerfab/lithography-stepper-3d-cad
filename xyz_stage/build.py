@@ -6,10 +6,9 @@ No part needs the file of the stage: the dimensions of the stage are numbers in 
 import sys
 from pathlib import Path
 
-import trimesh
-from build123d import export_step, export_stl
+from build123d import export_step
 
-from cad.build import on_bed
+from cad.build import on_bed, write
 
 from .parts import couplers, mounts, riser, small
 
@@ -18,7 +17,7 @@ ROOT = Path(__file__).resolve().parent
 # file name: (builder, rotation that puts the part in its print orientation)
 PARTS = {
     "B1_riser": (riser.build, riser.PRINT_ROT),
-    "B2_chip_frame": (small.chip_frame, (0, 0, 0)),
+    "B2_chip_frame": (small.chip_frame, small.PRINT_ROT),
     "B3_x_motor_mount": (mounts.x_mount, mounts.X_PRINT),
     "B4_saddle": (mounts.saddle, mounts.S_PRINT),
     "B5_coupling_thimble_half": (couplers.thimble_half, (0, 0, 0)),          # two files if X and Y are not the same
@@ -50,9 +49,8 @@ def main(names):
         builder, rot = PARTS[name]
         part = on_bed(builder(), rot)
         path = ROOT / "stl" / f"{name}.stl"
-        export_stl(part, str(path), tolerance=0.01, angular_tolerance=0.1)
+        mesh = write(part, path)
         export_step(part, str(ROOT / "step" / f"{name}.step"))
-        mesh = trimesh.load(path)
         good = mesh.is_watertight and mesh.is_winding_consistent and mesh.body_count == 1 and max(mesh.extents) <= BED
         ok &= good
         x, y, z = mesh.extents

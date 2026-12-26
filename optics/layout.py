@@ -2,7 +2,7 @@
 
 Run from the repository root:  uv run --with optiland python -m optics.layout
 
-Output: docs/img/optics_rays.png and a list of numbers on the terminal.
+Output: docs/img/optics/optics_rays.png and a list of numbers on the terminal.
 Tool: Optiland (open source, https://github.com/optiland/optiland).
 
 Light path: mirror chip in the projector -> air -> beamsplitter cube -> air -> objective -> chip.
@@ -24,7 +24,7 @@ from cad import assembly as A
 from cad import params as P
 from cad import purchased as B
 
-OUT = Path(__file__).resolve().parent.parent / "docs" / "img" / "optics_rays.png"
+OUT = Path(__file__).resolve().parent.parent / "docs" / "img" / "optics" / "optics_rays.png"
 
 # --- Objective: Edmund 10X DIN Plan, #43-907 [V], Edmund data ---
 F = 15.37                   # focal length

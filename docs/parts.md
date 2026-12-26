@@ -37,6 +37,7 @@ View from above:
 ## Part list
 
 Print one of each file unless the table gives a different quantity.
+The files are in `stl/v2/`. The folder `stl/v1/` has the first printed set. Only the tube clamp of version 1 has a problem: refer to the [README](../README.md#versions-1-and-2-of-the-printed-parts).
 
 | File | Qty | Function | Material |
 |---|---|---|---|
@@ -66,7 +67,7 @@ Parts near the projector become warm. PLA can deform there.
 ## Print files of the micro-manipulator
 
 These files are not in this repository. They are in the repository of the micro-manipulator project (MIT licence). Print them also.
-Quantities are from the project's bill of materials. See [RESOURCES.md](../RESOURCES.md).
+Quantities are from the project's bill of materials. See [resources.md](resources.md).
 
 Folder: https://github.com/0x23/MicroManipulatorStepper/tree/main/construction/v4_3dprinting_stl
 
@@ -183,7 +184,7 @@ Use these settings for the parts that hold a 1 mm ball or a 2 mm rod:
 - Hold the chip with polyimide tape on two corners. The tape is thinner than the 1.5 mm space below the objective.
 
 **08 Stage base**
-- The micro-manipulator has a printed stand: `demoStandV1.stl`. See [RESOURCES.md](../RESOURCES.md). Print it with the micro-manipulator parts.
+- The micro-manipulator has a printed stand: `demoStandV1.stl`. See [resources.md](resources.md). Print it with the micro-manipulator parts.
 - Five M3 screws join the stand and the motor mounts. Refer to step 32 of the Stepwise assembly guide.
 - The stand clears motors up to 48 mm long.
 - The stage base lies on the table. Its flange bolts to the front of the base bar.
@@ -195,7 +196,7 @@ Use these settings for the parts that hold a 1 mm ball or a 2 mm rod:
 - The side board is the small TI board with the HDMI socket.
 - It hangs from two M3 screws. These are the same two holes that hold it in the projector.
 - The board is 76.2 mm square. Its corner holes are 68.58 mm apart [V], from the TI drill file. The slots give ±3 mm.
-- Put the two M3 nuts into the pockets on the back of the holder before you bolt the holder to the uprights.
+- Put the two M3 nuts into the pockets on the back of the holder before the holder is bolted to the uprights.
 - The cable connector of the board points down, to the main board.
 
 **10 Ball joint plate**
@@ -205,8 +206,8 @@ Use these settings for the parts that hold a 1 mm ball or a 2 mm rod:
 - A 1 mm ball sits on the rim of a seat. It goes 0.2 mm into the seat. Its top is 0.8 mm above the plate.
 - Put the balls on the face that was up on the printer. The holes are smaller on the face that was on the bed.
 - After the print, look through each seat and each cord hole. If a hole is closed, open it with a pin or a 0.8 mm drill bit. Do not make a seat larger than 0.8 mm.
-- Before you apply glue, put a ball on each seat and look from the side. All balls must be at the same height.
-- Clean the balls with acetone before you apply glue.
+- Before the glue is applied, put a ball on each seat and look from the side. All balls must be at the same height.
+- Clean the balls with acetone before the glue is applied.
 
 **11 Ball alignment disc**
 - The disc holds a 1 mm ball on the end of a rod collet of the press tool. It replaces the disc PCB of the project.

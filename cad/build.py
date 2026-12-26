@@ -1,13 +1,18 @@
-"""Build every part, check each mesh, write STL files to stl/.
+"""Build every part, check each mesh, write the STL files.
 
-Run from the repository root:  uv run python -m cad.build [part ...]
+Run from the repository root:
+    uv run python -m cad.build [part ...]         version 2: writes stl/v2/ and step/
+    uv run python -m cad.build --v1 [part ...]    version 1: builds each part again and compares it with its file
+                                                  in stl/v1/ (the first printed set). It writes no file.
 """
 import sys
+import tempfile
 from pathlib import Path
 
 import trimesh
 from build123d import Pos, Rot, export_step, export_stl
 
+from . import finish
 from .parts import (adapter_plate, baffle_ring, ball_joint_plate, beamsplitter_holder, board_rail,
                     camera_clamp, camera_sleeve, chip_holder, projector_bracket,
                     side_board_holder, stage_base, test_piece, tube_clamp)
@@ -44,21 +49,50 @@ def on_bed(part, rot):
     return Pos(-(bb.min.X + bb.max.X) / 2, -(bb.min.Y + bb.max.Y) / 2, -bb.min.Z) * part
 
 
+def write(part, path):
+    """Write the STL file and return its mesh. Where three fillets meet, the mesh has triangles with no area: remove them."""
+    export_stl(part, str(path), tolerance=0.01, angular_tolerance=0.1)
+    mesh = trimesh.load(path)
+    real = mesh.nondegenerate_faces()
+    if not real.all():
+        mesh.update_faces(real)
+        mesh.remove_unreferenced_vertices()
+        mesh.export(path)
+    return mesh
+
+
+def check_v1(names):
+    """Build version 1 of each part and compare the file with stl/v1/. Return True if each file is the same."""
+    ok = True
+    with tempfile.TemporaryDirectory() as folder, finish.v1():
+        for name in names or PARTS:
+            builder, rot = PARTS[name]
+            path = Path(folder) / f"{name}.stl"
+            export_stl(on_bed(builder(), rot), str(path), tolerance=0.01, angular_tolerance=0.1)
+            same = path.read_bytes() == (ROOT / "stl" / "v1" / f"{name}.stl").read_bytes()
+            ok &= same
+            print(f"{'OK  ' if same else 'FAIL'} {name:30s} {'the same file as stl/v1' if same else 'not the same as stl/v1'}")
+    return ok
+
+
 def main(names):
-    (ROOT / "stl").mkdir(exist_ok=True)
+    if "--v1" in names:
+        sys.exit(0 if check_v1([n for n in names if n != "--v1"]) else 1)
+    (ROOT / "stl" / "v2").mkdir(parents=True, exist_ok=True)
     (ROOT / "step").mkdir(exist_ok=True)
     ok = True
     for name in names or PARTS:
         builder, rot = PARTS[name]
         part = on_bed(builder(), rot)
-        path = ROOT / "stl" / f"{name}.stl"
-        export_stl(part, str(path), tolerance=0.01, angular_tolerance=0.1)
+        path = ROOT / "stl" / "v2" / f"{name}.stl"
+        mesh = write(part, path)
         export_step(part, str(ROOT / "step" / f"{name}.step"))
-        mesh = trimesh.load(path)
         good = mesh.is_watertight and mesh.is_winding_consistent and mesh.body_count == BODIES.get(name, 1) and max(mesh.extents) <= 200
         ok &= good
         x, y, z = mesh.extents
-        print(f"{'OK  ' if good else 'FAIL'} {name:30s} {x:6.1f} x {y:6.1f} x {z:5.1f} mm  {mesh.volume / 1000:6.1f} cm3")
+        same = path.read_bytes() == (ROOT / "stl" / "v1" / f"{name}.stl").read_bytes()
+        print(f"{'OK  ' if good else 'FAIL'} {name:30s} {x:6.1f} x {y:6.1f} x {z:5.1f} mm  {mesh.volume / 1000:6.1f} cm3"
+              f"{'   the same file as version 1' if same else ''}")
     sys.exit(0 if ok else 1)
 
 

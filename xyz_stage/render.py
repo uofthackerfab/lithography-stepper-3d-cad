@@ -17,6 +17,7 @@ import pyvista as pv
 from build123d import export_stl
 
 from cad import assembly as A
+from cad.render import picture
 
 from . import assembly as B
 
@@ -77,24 +78,8 @@ def build(model, name, side):
 
 
 def part(path):
-    """The same style as cad/render.py."""
-    raw = pv.read(path).clean()
-    edges = raw.extract_feature_edges(feature_angle=30, boundary_edges=False, non_manifold_edges=False,
-                                      manifold_edges=False)
-    mesh = raw.compute_normals(split_vertices=True, feature_angle=30, auto_orient_normals=True)
-    p = pv.Plotter(off_screen=True, window_size=(1000, 750), lighting="three lights")
-    p.set_background("white")
-    p.add_mesh(mesh, color="#8fa3b8", smooth_shading=True, specular=0.25, specular_power=20, ambient=0.18, diffuse=0.85)
-    if edges.n_points:
-        p.add_mesh(edges, color="#2b3440", line_width=2.0)
-    p.enable_anti_aliasing("ssaa")
-    p.enable_ssao(radius=mesh.length * 0.04, bias=0.5, kernel_size=128, blur=True)
-    p.view_isometric()
-    p.enable_parallel_projection()
-    p.reset_camera()
-    p.camera.zoom(0.95)
-    p.screenshot(OUT / f"part_{path.stem}.png")
-    p.close()
+    """The same style as the stepper parts (cad/render.py), in the isometric view."""
+    picture(path, OUT / f"part_{path.stem}.png", turn=(0, 0))
     print(f"img/part_{path.stem}.png", flush=True)
 
 

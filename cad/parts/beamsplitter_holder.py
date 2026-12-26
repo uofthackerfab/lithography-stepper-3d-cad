@@ -4,8 +4,11 @@ The split plane contains both tube axes. Base half: x < 0, bolts to the inner
 face of the left upright. Cover half: x > 0.
 Top and bottom holes: projector tube and objective tube. Back hole (+y): camera sleeve.
 Front (-y): closed light trap with an angled back wall.
+Finish, version 2 (refer to cad/finish.py): a chamfer on the rim of the outer face of the cover.
+The base has no finish: each of its outer edges is on the upright, on the cover or on the camera clamp.
 """
 from .. import params as P
+from ..finish import finish
 from ..shapes import box, cyl, hexagon, prism_x, slot
 
 HX = P.UPRIGHT_GAP / 2      # 22: thickness of each half
@@ -60,4 +63,17 @@ def cover():
     for y, z in SCREWS:
         part -= cyl("x", P.M3_HOLE, 0, HX, y, z)
         part -= cyl("x", P.M3_HEAD, GRIP, HX, y, z)
-    return part
+    return finish(part, "-x", [(-0.05, 0.05, -99, 99, -99, 99)])              # keep: the face on the base
+
+
+def base_hardware():
+    """Screws and nuts on the base (not printed), in the frame of the part: [(name, solid)]."""
+    (d5, h5), (af, t) = P.M5_SCREW_HEAD, P.M3_NUT_REAL
+    out = [("head of an M5 screw", slot("x", "y", d5, P.M5_TRAVEL, -HX + P.FLANGE, -HX + P.FLANGE + h5, M5_Y, z)) for z in M5_Z]
+    return out + [("nut of an M3 screw", hexagon("x", -GRIP - t, -GRIP, y, z, af=af)) for y, z in SCREWS]
+
+
+def cover_hardware():
+    """Screws on the cover (not printed): [(name, solid)]."""
+    d, h = P.M3_SCREW_HEAD
+    return [("head of an M3 screw", cyl("x", d, GRIP, GRIP + h, y, z)) for y, z in SCREWS]

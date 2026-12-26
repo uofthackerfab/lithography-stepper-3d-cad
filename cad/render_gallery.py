@@ -56,7 +56,7 @@ def frame(points, side, size, margin=1.06):
     return tuple(focus + 2500 * out), tuple(focus), scale
 
 
-def render(meshes, name, side, box=None, dark=False):
+def render(meshes, name, side, box=None):
     size = (1920, 1500) if box is None else (1920, 1200)
     points = np.vstack([mesh.points for mesh, _ in meshes])
     if box is not None:                                         # show only this zone: x0, x1, y0, y1, z0, z1
@@ -64,14 +64,14 @@ def render(meshes, name, side, box=None, dark=False):
         points = points[np.all((points >= low) & (points <= high), axis=1)]
     position, focus, scale = frame(points, side, size)
     plotter = pv.Plotter(off_screen=True, window_size=size, lighting=None)
-    plotter.set_background("#151d29" if dark else "#f4f3ef")
+    plotter.set_background("#f4f3ef")
     for mesh, colour in meshes:
         plotter.add_mesh(mesh, color=colour, smooth_shading=True,
-                         ambient=0.25 if dark else 0.2, diffuse=0.78,
+                         ambient=0.2, diffuse=0.78,
                          specular=0.35, specular_power=40)
     ground = pv.Plane(center=(0, 0, -1), direction=(0, 0, 1),
                       i_size=30000, j_size=30000)
-    plotter.add_mesh(ground, color="#151d29" if dark else "#f4f3ef",
+    plotter.add_mesh(ground, color="#f4f3ef",
                      ambient=0.45, diffuse=0.55)
     for location, intensity, colour in [
         ((-600, -500, 1000), 1.0, "#fff5e8"),
@@ -99,15 +99,14 @@ def main():
     meshes = load_meshes()
     stage = (-110, 110, -130, 60, 0, 330)
     views = [
-        ("stepper-front-left", (-1, -1), None, False),
-        ("stepper-front-right", (1, -1), None, False),
-        ("stepper-rear-left", (-1, 1), None, False),
-        ("stepper-rear-right", (1, 1), None, False),
-        ("stepper-dark", (-1, -1), None, True),
-        ("stepper-detail", (-1, -1), stage, False),
+        ("stepper-front-left", (-1, -1), None),
+        ("stepper-front-right", (1, -1), None),
+        ("stepper-rear-left", (-1, 1), None),
+        ("stepper-rear-right", (1, 1), None),
+        ("stepper-detail", (-1, -1), stage),
     ]
-    for name, side, box, dark in views:
-        render(meshes, name, side, box, dark)
+    for name, side, box in views:
+        render(meshes, name, side, box)
 
 
 if __name__ == "__main__":

@@ -61,3 +61,8 @@ BOARD_STANDOFF = 8.0    # [E] clears the parts on the underside
 CHIP = 31.75            # square chip [V]
 CHIP_T = 0.525          # [V]
 EE_HOLES = [(6.0, 1.0), (6.0, 11.0)]   # 3 mm holes in the end effector face [V], from the STL
+
+# --- Screw heads and nuts as they are [V], ISO sizes. The checks of the finish use them (cad/finish.py) ---
+M5_SCREW_HEAD = (9.5, 5.0)  # diameter of a button head, height of a socket head: the larger value of each
+M3_SCREW_HEAD = (5.5, 3.0)  # socket head: diameter, height
+M3_NUT_REAL = (5.5, 2.4)    # across flats, thickness

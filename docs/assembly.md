@@ -2,16 +2,16 @@
 
 The file `assembly/public/stepper.step` contains all parts in their positions. Each part has a name and a colour.
 
-![Assembly with labels](img/assembly_labelled.png)
+![Assembly with labels](img/assembly/assembly_labelled.png)
 
 | View | File |
 |---|---|
-| Front | [img/assembly_front.png](img/assembly_front.png) |
-| Back | [img/assembly_back.png](img/assembly_back.png) |
-| Left | [img/assembly_left.png](img/assembly_left.png) |
-| Right | [img/assembly_right.png](img/assembly_right.png) |
-| Top | [img/assembly_top.png](img/assembly_top.png) |
-| From above, at 45° | [img/assembly_angle.png](img/assembly_angle.png) |
+| Front | [img/assembly/assembly_front.png](img/assembly/assembly_front.png) |
+| Back | [img/assembly/assembly_back.png](img/assembly/assembly_back.png) |
+| Left | [img/assembly/assembly_left.png](img/assembly/assembly_left.png) |
+| Right | [img/assembly/assembly_right.png](img/assembly/assembly_right.png) |
+| Top | [img/assembly/assembly_top.png](img/assembly/assembly_top.png) |
+| From above, at 45° | [img/assembly/assembly_angle.png](img/assembly/assembly_angle.png) |
 
 ## Open the model
 

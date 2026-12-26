@@ -2,7 +2,7 @@
 
 Run from the repository root:  uv run --with optiland python -m optics.simulate
 
-Output: docs/img/optics_sim_*.png
+Output: docs/img/optics/optics_sim_*.png and optics_pixels.png
 
 Method (Fourier optics): the objective passes only the fine detail that its opening (NA) permits.
 The light on the chip is the pattern, blurred by the image of one point (the Airy pattern).
@@ -20,7 +20,7 @@ from scipy.special import j1
 
 from .layout import MAG, MIRROR, NA, UV
 
-OUT = Path(__file__).resolve().parent.parent / "docs" / "img"
+OUT = Path(__file__).resolve().parent.parent / "docs" / "img" / "optics"
 PIXEL = MIRROR / MAG * 1000         # one mirror on the chip, micrometres (0.54)
 SUB = 8                             # samples for each mirror
 DX = PIXEL / SUB
@@ -89,7 +89,7 @@ def width(row, level):
 def save(fig, name):
     fig.savefig(OUT / f"optics_sim_{name}.png", dpi=150)
     plt.close(fig)
-    print(f"docs/img/optics_sim_{name}.png")
+    print(f"docs/img/optics/optics_sim_{name}.png")
 
 
 def sim_airy():
@@ -287,7 +287,7 @@ def sim_pixels():
     fig.tight_layout()
     fig.savefig(OUT / "optics_pixels.png", dpi=150)
     plt.close(fig)
-    print("docs/img/optics_pixels.png")
+    print("docs/img/optics/optics_pixels.png")
 
 
 if __name__ == "__main__":

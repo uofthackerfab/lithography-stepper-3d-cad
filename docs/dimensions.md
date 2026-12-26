@@ -6,7 +6,7 @@ Each value has a status:
 - **[E]** estimate
 - **[U]** unknown
 
-All dimensions are in millimetres. Links are in [RESOURCES.md](../RESOURCES.md).
+All dimensions are in millimetres. Links are in [resources.md](resources.md).
 
 ## Lens tubes (Thorlabs SM1) [V]
 

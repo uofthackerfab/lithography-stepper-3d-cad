@@ -9,6 +9,9 @@ screws cannot bend the base of the stage when the top face of the print is not f
 The right wall has a window beside the hole at the right rear. That hole is 44 mm from the open end:
 without the window, the long arm of an L key can turn only 40 degrees there. Tweezers with a nut also
 go through this window.
+Finish (refer to cad/finish.py): round corners along the tube, fillets in the tube and above the ears, chamfers
+on the two ends. The three pads do not change. The face on the bench keeps its full width: its long
+corners stay sharp.
 Frame: the stepper. x = right, y = rear, z = up. The optical axis is x = y = 0.
 """
 from build123d import Pos, RegularPolygon, Rot, extrude
@@ -17,6 +20,7 @@ from cad import params as P
 from cad.shapes import box, cyl, slot
 
 from .. import params as Q
+from ..finish import finish
 
 PRINT_ROT = (-90, 0, 0)     # the rear plate is on the bed. No support.
 W = 28.0                    # half width of the tube
@@ -32,6 +36,7 @@ PAD_D = 9.0
 # rear left has no pad.
 PADS = ((1, -1), (1, 1), (-1, -1))
 WINDOW = (28.0, 12.0)       # window in the right wall: length along y, height
+M5_HEAD = 8.5               # socket head of the M5 screws
 KEY_DROP = 15.0             # the long arm of a 2.5 mm L key is this far below the top plate (short arm 18, 2 in the screw)
 
 
@@ -59,4 +64,20 @@ def build():
     part -= box(W - SIDE_T, W, h - WINDOW[0] / 2, h + WINDOW[0] / 2, zk - WINDOW[1] / 2, zk + WINDOW[1] / 2)
     for x in (-W - EAR / 2, W + EAR / 2):
         part -= slot("y", "x", P.M5_HOLE, P.M5_TRAVEL, yf - P.FLANGE, yf, x, P.BAR / 2)
-    return part
+    # The long corners on the bench stay sharp: the face on the bench keeps its full width.
+    keep = [(-W - EAR - 0.05, W + EAR + 0.05, Y0 + 1.5, yf - 1.5, -0.05, 0.05),         # the face on the bench
+            (-h - PAD_D, h + PAD_D, -h - PAD_D, h + PAD_D, top - 0.05, Q.RISER_TOP)]    # the pads
+    # No fillet below the ears: the head of the M5 screw is 0.25 from the tube when the slot is at its end.
+    fillets = [(-W + SIDE_T - 0.1, W - SIDE_T + 0.1, Y0, yf - P.FLANGE + 0.1, FLOOR_T - 0.1, top - TOP_T + 0.1),   # in the tube
+               (-W - 0.1, -W + 0.1, yf - P.FLANGE, yf, P.BAR - 0.1, P.BAR + 0.1),       # tube to the top of each ear
+               (W - 0.1, W + 0.1, yf - P.FLANGE, yf, P.BAR - 0.1, P.BAR + 0.1)]
+    return finish(part, "-y", keep, fillets)
+
+
+def hardware():
+    """Screws and nuts on B1 (not printed): [(name, solid)]. The check of the finish uses them."""
+    yf, top, h = P.AXIS_TO_FRAME, Q.RISER_TOP - Q.PAD_H, Q.BASE_HOLES / 2
+    out = [("head of an M5 screw", slot("y", "x", M5_HEAD, P.M5_TRAVEL, yf - P.FLANGE - 5.0, yf - P.FLANGE, x, P.BAR / 2))
+           for x in (-W - EAR / 2, W + EAR / 2)]
+    out += [("M3 nut", _nut_pocket(x, y, top - TOP_T, top - TOP_T + NUT_T)) for x in (-h, h) for y in (-h, h)]
+    return out
