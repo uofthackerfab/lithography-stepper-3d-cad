@@ -36,12 +36,24 @@ A change of 0.05 mm in the hole diameter moves the ball height by approximately 
 
 ## Ball alignment disc
 
-One board: a Ø8 mm disc, 1.6 mm thick, with one Ø1.0 mm hole at the centre (not plated).
+One board: a Ø8 mm disc with one Ø1.0 mm hole at the centre (not plated).
+
+The disc must be thinner than the 1 mm ball. The ball must be out of the two faces of the disc (Stepwise rods guide, step 15, section drawing).
+Order it 0.8 mm thick (0.72 to 0.88 mm with the ±10 % tolerance).
+The upstream KiCad file gives 1.6 mm, but that is the KiCad default. Do not use it for the disc.
+
+The order of 2026-12-23 has two disc items:
+
+- `Y12`, 1.6 mm thick. This was a mistake. JLCPCB cancelled this item before production and refunds it.
+- `Y13`, 0.8 mm thick. This is the correct item. It was added to the same order.
+
+Check when the discs arrive: push a 1 mm ball into the hole. The ball must be visible above the two faces.
+The hole can be as small as 0.92 mm. If the ball does not go in, open the hole with a 1.0 mm drill bit by hand.
 
 ## Order settings
 
 Upstream gives no board specification other than "order the PCBs" from these files (bill of materials item "Balljoint Plate PCB", quantity 6).
-The upstream board file gives 2 layers and 1.6 mm thickness.
+The upstream board file gives 2 layers and 1.6 mm thickness. The table below is for the ball joint plate.
 
 | Setting | Value | Reason |
 |---|---|---|
@@ -58,14 +70,20 @@ The upstream board file gives 2 layers and 1.6 mm thickness.
 
 The ball alignment disc has no copper. Thus the surface finish is not important for it (the JLCPCB default, OSP, is used). Its quantity is 5, which is the minimum.
 
-Quote from JLCPCB on 2026-12-23 with these settings and a 24-hour build:
+JLCPCB order, paid on 2026-12-23, 24-hour build:
 
-| Item | Quantity | Price |
-|---|---|---|
-| Ball joint plate | 10 | US$29.73 |
-| Ball alignment disc | 5 | US$9.80 |
-| DHL Express to Canada, 2 to 4 business days | | US$25.00 |
-| Total (duties and tax are not included) | | US$64.53 |
+| Item | Item code | Quantity | Thickness | Price |
+|---|---|---|---|---|
+| Ball joint plate | `Y11` | 10 | 1.6 mm | US$29.73 |
+| Ball alignment disc (wrong thickness, cancelled and refunded) | `Y12` | 5 | 1.6 mm | US$9.80 |
+| Ball alignment disc | `Y13` | 5 | 0.8 mm | US$11.80 |
+| DHL Express to Canada, 2 to 4 business days | | | | US$25.50 |
+| Total paid (duties and tax are not included) | | | | US$76.83 |
+| Total after the refund of Y12 | | | | US$67.03 |
+
+When the plates arrive, do not drill the seats. The fabricator drills them.
+Put a ball in each seat without glue and measure plate plus ball with the metal caliper (2.4 mm nominal).
+Use the six plates whose two balls have the nearest heights.
 
 ## Fabricator comparison (read on 2026-12-23)
 
