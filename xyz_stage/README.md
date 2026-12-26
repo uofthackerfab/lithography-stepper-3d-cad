@@ -41,6 +41,8 @@ Checked in CAD (`uv run --with pyvista python -m xyz_stage.assembly` and `uv run
 
 - The chip surface is at the focus of the objective with Z at 7 of 10 mm. The frame can be 7 mm lower or 3 mm higher than its drawing.
 - No part touches another part at 19 positions of the stage (all corners of X and Y, the two ends of Z).
+- The sources do not agree on the position of the X and Y thimbles (refer to "Not checked"). All checks in this list pass
+  with the thimble ends at 21.0, 22.0, 23.0, 25.95 and 26.4 mm from their slides, and with different values for X and Y (23.0 and 25.0).
 - The pins of the Z drive stay in their slots for the full Z travel. This is also correct if the Z thimble moves 9.0 to 10.5 mm (expected: 10.0).
 - Each part can go to its position in the order of section 6.
 - An L key goes into each screw, and its handle can turn 70° or more (a hex key needs 60°). One screw of the Z motor needs the short arm of the key.
@@ -61,12 +63,16 @@ Checked in the data of the manufacturers (read 2026-12-25):
 - Motor 17HS08-1004S (StepperOnline): four leads of 400 mm, the lead colours of each coil, 1.0 A, shaft and body dimensions.
 - Driver TMC2209 (BigTreeTech): 8 microsteps with no jumpers. RMS current = Vref ÷ 1.41. Factory setting: about 1.2 V.
 - Stage (catalogue drawing): the base has four holes for M3 countersunk screws. The Z thimble is 45.5 mm out at the low end of Z.
+  The X and Y thimbles are 23 mm out from the edge of the table.
 - The parts list of the project has the Arduino, the CNC Shield V3, four TMC2209 V1.3, the 12 V supply, jumper wires, and all screws, nuts and pins.
 
 Not checked. These are the risks:
 
 - No real LD40-LM was measured. All stage dimensions are from the catalogue drawing and from the Hacker Fab CAD model of the stage.
   Do the checks in section 5 when the stage arrives, before parts B3 to B11 are printed.
+- The two sources do not agree on one dimension: the end of the X and Y thimbles is 23 mm from the stage in the catalogue drawing,
+  and 26 mm in the CAD model. A top-view photograph of the seller gives 22 to 24 mm. Seven other dimensions agree.
+  The design uses 23.0 mm and accepts 21.0 to 26.4 mm: only the hub length of B5 changes (checks 8 and 9 of section 5).
 - The mounts use the threaded holes of the three stage locks. Their thread (M2.5, M3) and depth are from the CAD model, not from a real stage.
 - The maker of the stage gives no limit for a tilt moment. The limit in the table above (the catalogue load at the edge of the table) is an assumption.
   Do the load test in section 5 when the stage arrives.
@@ -128,7 +134,7 @@ Material: PETG, 0.4 mm nozzle, layer height 0.2 mm.
 | <img src="img/part_B2_chip_frame.png" alt="B2_chip_frame" width="150"> | [`B2_chip_frame`](stl/B2_chip_frame.stl) | 1 | 4 walls, 40 % | Cap on the table. Keeps three steel pins and the chip in position. |
 | <img src="img/part_B3_x_motor_mount.png" alt="B3_x_motor_mount" width="150"> | [`B3_x_motor_mount`](stl/B3_x_motor_mount.stl) | 1 | 4 walls, 40 % | X motor to the middle slide. The motor is attached on the bench. |
 | <img src="img/part_B4_saddle.png" alt="B4_saddle" width="150"> | [`B4_saddle`](stl/B4_saddle.stl) | 1 | 4 walls, 40 % | Z motor and the plate of the Y motor to the top slide. 173 × 92 × 52 mm: it needs a bed of 256 mm (P1S, X1C). |
-| <img src="img/part_B5_coupling_thimble_half.png" alt="B5_coupling_thimble_half" width="150"> | [`B5_coupling_thimble_half`](stl/B5_coupling_thimble_half.stl) | 2 | 100 % | Collet on the thimble, and one web. X and Y. |
+| <img src="img/part_B5_coupling_thimble_half.png" alt="B5_coupling_thimble_half" width="150"> | [`B5_coupling_thimble_half`](stl/B5_coupling_thimble_half.stl) | 2 | 100 % | Collet on the thimble, and one web. X and Y. The length of its hub comes from checks 8 and 9. |
 | <img src="img/part_B6_coupling_shaft_half.png" alt="B6_coupling_shaft_half" width="150"> | [`B6_coupling_shaft_half`](stl/B6_coupling_shaft_half.stl) | 2 | 100 % | Hub on the motor shaft, and one web. X and Y. |
 | <img src="img/part_B7_lock_ring.png" alt="B7_lock_ring" width="150"> | [`B7_lock_ring`](stl/B7_lock_ring.stl) | 3 | 100 % | Closes a collet on its thimble. X, Y and Z. |
 | <img src="img/part_B8_z_tube.png" alt="B8_z_tube" width="150"> | [`B8_z_tube`](stl/B8_z_tube.stl) | 1 | 100 % | Collet on the Z thimble. Its disc holds three steel pins. |
@@ -145,6 +151,8 @@ Material: PETG, 0.4 mm nozzle, layer height 0.2 mm.
 - B3, B4, B6, B9 and B11 are for the 17HS08-1004S motor. A different motor needs other files: change the motor values in `params.py`.
 - The motor plates are 6 mm thick. Do not make them thinner: the motor screws then go too far into the motor.
 - Print one B5 and one B7 first. Do the fit test in step 4 of section 6 before the other parts are printed.
+- The file of B5 is for thimble ends at 23.0 mm (checks 8 and 9). Build B5 again with the measured values before it is printed.
+  If the X value and the Y value are not the same, the build writes two files, `B5_coupling_thimble_half_x` and `B5_coupling_thimble_half_y`: print one of each.
 - The three steel pins of B8 go in holes of 1.95 mm. If the pins do not go in, open the holes with the pin vise and a 2 mm drill.
 
 ## 5. Checks on the real stage
@@ -161,14 +169,19 @@ If a value is not in the range, change that value in `params.py`. Then build the
 | 5 | Top of the middle (Y) thimble above the surface | 28.7 to 29.7 | Y motor plate moves |
 | 6 | Top of the highest (Z) thimble above the surface | 47.6 to 48.6 | Z motor plate moves |
 | 7 | Gap from the side face of the stage to the X thimble. Same for the Y thimble. | 4.9 (4.4 to 5.4) | Motor plate moves |
-| 8 | End of the X thimble to the nearest face of the middle slide, along the micrometer | 26.0 (25.2 to 26.8) | X motor plate moves |
-| 9 | End of the Y thimble to the nearest face of the top slide, along the micrometer | 26.0 (25.2 to 26.8) | Y motor plate moves |
+| 8 | End of the X thimble to the nearest face of the middle slide, along the micrometer | 23.0 (21.0 to 26.4) | Hub of B5 changes. Refer to the text below the table. |
+| 9 | End of the Y thimble to the nearest face of the top slide, along the micrometer | 23.0 (21.0 to 26.4) | Hub of B5 changes. Refer to the text below the table. |
 | 10 | End of the Z thimble to the nearest face of the top slide, Z micrometer at its low end | 45.7 (45 to 46.5) | Z tube length changes |
 | 11 | Turn the Z micrometer to its high end. Do check 10 again. | 10.0 less than at the low end (9.0 to 10.5) | The Z drive changes: the pins must stay in their slots |
 | 12 | Table above the surface, Z micrometer at its low end | 65 | Riser height changes |
 | 13 | The four corner holes of the base: through holes or threaded holes? | Through holes, 3.5 mm | Refer to step 3 of section 6 |
 | 14 | Motor shaft: length from the flat motor face (not from the round boss) to the tip | 19.0 to 21.0 | Coupling length changes |
 | 15 | Motor shaft: length of the flat, from the tip | 16 to 18 | No change is necessary |
+
+Checks 8 and 9: the catalogue drawing shows 23 mm and the CAD model shows 26 mm. The two values are in the range.
+Put the two measured values in `THIMBLE_OUT` in `params.py` (X first, then Y) and build the parts again. Only B5 changes:
+the motors, the mounts and the webs of the couplings keep their positions. If a value is not in the range, the design must change.
+The position of the slides does not change these two values: each thimble moves with its slide.
 
 Then remove the three locks (step 2 of section 6) and do these checks:
 
@@ -340,6 +353,10 @@ The goal is accuracy. The first version of design B copied the Hacker Fab layout
 | The stage base was on a flat printed face with four screws. This can bend the base. | Three pads, three screws. | The base cannot bend |
 | 13 new M2.5 screws | 4 screws from the M2.5 kit in stock | No screw to buy |
 
+Position of the X and Y thimbles: the catalogue drawing (23 mm) and the CAD model (26 mm) do not agree.
+An earlier version had couplings of a fixed length, made for 26 mm. With the thimbles at 23 mm, the couplings then touch B3, B4 and a stop of the stage.
+Now the motors and the two webs of each coupling have fixed positions on the slides. Only the hub of B5 goes to the thimble: its length comes from the measured value.
+
 What this does not change:
 
 - The step size (0.31 µm for one microstep) and the errors of the micrometer threads and of the stage guides.
@@ -353,7 +370,7 @@ Why M2.5: it is the thread of the lock holes in the stage. The first version nee
 | File | Content |
 |---|---|
 | `params.py` | Dimensions and their sources |
-| `layout.py` | Positions along the three drive axes |
+| `layout.py` | Positions along the three drive axes. The hub length of B5 comes from `THIMBLE_OUT` in `params.py`. |
 | `hf.py` | Loads the Hacker Fab model of the stage. Says where to get the file. Only the assembly check needs it. |
 | `parts/` | B1 to B11 |
 | `assembly.py` | Puts the stage in the stepper, does the checks, makes the pictures of the stage zone and the model for the 3D viewer |

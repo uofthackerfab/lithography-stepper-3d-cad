@@ -46,11 +46,14 @@ STOCK = {
     "Y micrometer holder": (-3.8, 0, 0), "Y holder screw 1": (-3.8, 0, 0), "Y holder screw 2": (-3.8, 0, 0),
     "Y micrometer": (-3.8, 0, 0), "Y L-stop": (-4.5, 0, 0),
 }
-# Micrometer axes on a stock stage, and the thimble ends as drawn [H].
+# Micrometer axes on a stock stage, and the thimble ends [H].
 X_AXIS = (38.10 - 4.0, -6.61)       # (y, z)
 Y_AXIS = (33.275 - 3.8, 5.545)      # (x, z)
 Z_AXIS = (15.365, 24.445)           # (y, z)
-X_END, Y_END, Z_END = -47.97, 49.76, -58.89
+X_SLIDE, Y_SLIDE = -22.02, 23.82    # -x face of the middle slide and of the top slide; +y face of the top slide
+X_DRAWN, Y_DRAWN = -47.97, 49.76    # thimble ends as drawn in the file: 25.95 and 25.94 from these faces
+X_END, Y_END = X_SLIDE - Q.THIMBLE_OUT[0], Y_SLIDE + Q.THIMBLE_OUT[1]      # thimble ends of the real stage
+Z_END = -58.89
 Z_RATIO = 1.0               # thimble travel for 1 mm of Z. Catalogue: 45.5 out at Z = 0; file: 36.9 at Z = 8.8 -> 0.98
 Z_DRAWN = 8.78              # Z position of the table in the file: table 73.78 above the bottom face, low end 65
 KNURL = (3.75, 16.75)       # the 13.25 mm knurled part of a thimble, measured from the thimble end
@@ -184,12 +187,26 @@ def z_thimble(z):
     return -(Z_DRAWN - z) * Z_RATIO
 
 
+def stock(name):
+    """Move of a part from its place in the file to its place on the real stage.
+
+    The X and Y micrometers also move along their axes, to the measured position of the thimble end.
+    The spindle then goes into the pin of the stop: the pin of the real stage is not as in the file.
+    """
+    x, y, z = STOCK.get(name, (0, 0, 0))
+    if name == "X micrometer":
+        x += X_END - X_DRAWN
+    if name == "Y micrometer":
+        y += Y_END - Y_DRAWN
+    return Pos(x, y, z)
+
+
 def reference(dx=0.0, dy=0.0, z=Q.FOCUS_Z):
     """Return [(name, group, solid)] of the stage in the stepper frame."""
     items, _, _ = load()
     T = to_stepper()
     out = []
     for name, (group, solids) in items.items():
-        move = T * group_move(group, dx, dy, z) * Pos(*STOCK.get(name, (0, 0, 0)))
+        move = T * group_move(group, dx, dy, z) * stock(name)
         out.append((name, group, Compound(children=[move * s for s in solids])))
     return out

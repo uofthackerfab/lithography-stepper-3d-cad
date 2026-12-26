@@ -25,9 +25,9 @@ from .. import params as Q
 
 HUB_A = 8.6                                     # outer radius of the hub on the thimble, at the web
 HUB_B = Q.SHAFT_HUB / 2
-HUB_A_LEN = Q.WEB_A + hf.KNURL[0] + 2.0 + Q.COLLET           # 17.0: the finger tips are 14.75 from the thimble end
+GRIP = hf.KNURL[0] + 2.0 + Q.COLLET             # 14.75: the finger tips are this far from the thimble end
 RING_A = 2.6                                    # thickness of the rim of the thimble half
-RIM_B = Q.COUPLING_LEN - Q.WEB_A - Q.HUB_START  # 16.76: rim of the shaft half; it ends on the thimble half
+RIM_B = Q.WEB_GAP - Q.HUB_START                 # 16.76: rim of the shaft half; it ends on the thimble half
 LUG_START = 4.0                                 # the lugs of the shaft half start here: they are outside the motor plate
 M2_GRIP = 9.2                                   # an M2 x 12 screw: 9.2 in the shaft half, 2.8 in the rim and the nut
 NUT_POCKET = 1.4
@@ -113,14 +113,28 @@ def _lug_xy():
     return [(Q.LUG * math.cos(math.radians(a)), Q.LUG * math.sin(math.radians(a))) for a in LUGS]
 
 
-def thimble_half():
-    """B5. Web, thin rim with three nut pockets, hub with a collet. The hub points to the stage."""
+def hub_a_len(axis="x"):
+    """Length of the hub of B5, from its web to the finger tips. axis: "x" or "y"."""
+    return L.WEB_A[axis] + GRIP
+
+
+def same_thimble_half():
+    """True if one B5 file is correct for X and for Y."""
+    return abs(L.WEB_A["x"] - L.WEB_A["y"]) < 0.005
+
+
+def thimble_half(axis="x"):
+    """B5. Web, thin rim with three nut pockets, hub with a collet. The hub points to the stage.
+
+    The hub is as long as the distance from the web to the knurl of the thimble (params.THIMBLE_OUT).
+    """
+    n = hub_a_len(axis)
     part = web(HUB_A, Q.RIM_IN) + _tube(Q.RIM_IN, Q.RIM_OUT, 0, RING_A)
     for x, y in _lug_xy():
         part += cyl("z", Q.LUG_D, 0, RING_A, x, y)
-    part += cyl("z", 2 * HUB_A, 0, RING_A) + _collet(0, HUB_A_LEN)
-    stop = Q.WEB_A + hf.CAP                                           # the flat end face of the thimble stops here
-    part -= cyl("z", CAP_BORE, 0, stop) + cyl("z", Q.THIMBLE_BORE, stop, HUB_A_LEN) + _slits(HUB_A_LEN)
+    part += cyl("z", 2 * HUB_A, 0, RING_A) + _collet(0, n)
+    stop = L.WEB_A[axis] + hf.CAP                                     # the flat end face of the thimble stops here
+    part -= cyl("z", CAP_BORE, 0, stop) + cyl("z", Q.THIMBLE_BORE, stop, n) + _slits(n)
     for x, y in _lug_xy():
         part -= cyl("z", Q.M2_HOLE, 0, RING_A, x, y)
         part -= hexagon("z", RING_A - NUT_POCKET, RING_A, x, y, af=Q.M2_NUT)

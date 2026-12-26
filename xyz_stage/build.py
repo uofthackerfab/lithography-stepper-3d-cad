@@ -21,7 +21,7 @@ PARTS = {
     "B2_chip_frame": (small.chip_frame, (0, 0, 0)),
     "B3_x_motor_mount": (mounts.x_mount, mounts.X_PRINT),
     "B4_saddle": (mounts.saddle, mounts.S_PRINT),
-    "B5_coupling_thimble_half": (couplers.thimble_half, (0, 0, 0)),
+    "B5_coupling_thimble_half": (couplers.thimble_half, (0, 0, 0)),          # two files if X and Y are not the same
     "B6_coupling_shaft_half": (couplers.shaft_half, (0, 0, 0)),
     "B7_lock_ring": (couplers.lock_ring, (0, 0, 0)),
     "B8_z_tube": (couplers.z_tube, (0, 0, 0)),
@@ -30,12 +30,22 @@ PARTS = {
     "B11_y_motor_plate": (mounts.y_plate, mounts.Y_PRINT),
 }
 BED = 250                   # the largest part (B4) is 186 mm long: it needs a bed of 256 mm (Bambu P1S, X1C)
+B5 = "B5_coupling_thimble_half"
+if not couplers.same_thimble_half():
+    # The X thimble and the Y thimble are not at the same distance from their slides: one file for each.
+    del PARTS[B5]
+    PARTS[f"{B5}_x"] = (lambda: couplers.thimble_half("x"), (0, 0, 0))
+    PARTS[f"{B5}_y"] = (lambda: couplers.thimble_half("y"), (0, 0, 0))
 
 
 def main(names):
     (ROOT / "stl").mkdir(exist_ok=True)
     (ROOT / "step").mkdir(exist_ok=True)
     ok = True
+    for folder, ext in (("stl", "stl"), ("step", "step")):                 # remove B5 files of an earlier build
+        for old in (ROOT / folder).glob(f"{B5}*.{ext}"):
+            if old.stem not in PARTS:
+                old.unlink()
     for name in names or PARTS:
         builder, rot = PARTS[name]
         part = on_bed(builder(), rot)

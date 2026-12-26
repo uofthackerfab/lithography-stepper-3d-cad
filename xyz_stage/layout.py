@@ -1,15 +1,21 @@
 """Positions along the three drive axes, in frame H (refer to hf.py). All values are in mm.
 
-X and Y: the motor moves with the thimble. The coupling has a fixed length.
+X and Y: the motor moves with the thimble. The motor and the two webs of the coupling have fixed positions on
+         the slide. The hub of B5 goes from its web to the thimble: its length comes from the measured
+         position of the thimble end (params.THIMBLE_OUT).
 Z:       the thimble moves along x when Z changes (10 mm). The motor is on the top slide and does not move.
          The Z motor is behind the X motor: the two axes are only 38 mm apart.
 """
 from . import hf
 from . import params as Q
 
-X_FACE = hf.X_END - Q.COUPLING_LEN                       # front face of the X motor
+X_FACE = hf.X_SLIDE - Q.MOTOR_OUT                        # front face of the X motor
 X_REAR = X_FACE - Q.MOTOR_LEN
-Y_FACE = hf.Y_END + Q.COUPLING_LEN
+Y_FACE = hf.Y_SLIDE + Q.MOTOR_OUT
+X_WEB = X_FACE + Q.WEB_GAP                               # web of the thimble half
+Y_WEB = Y_FACE - Q.WEB_GAP
+WEB_A = {"x": hf.X_END - X_WEB, "y": Y_WEB - hf.Y_END}   # web of the thimble half to the thimble end
+SHAFT_GAP = {a: Q.MOTOR_OUT - t - Q.SHAFT - 1.0 for a, t in zip("xy", Q.THIMBLE_OUT)}   # longest shaft to the thimble end
 
 Z_END_TOP = hf.Z_END + hf.z_thimble(Q.Z_TRAVEL)          # thimble end with Z at 10: nearest to the stage
 Z_END_LOW = hf.Z_END + hf.z_thimble(0.0)

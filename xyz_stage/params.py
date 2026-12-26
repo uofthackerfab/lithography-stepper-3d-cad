@@ -19,6 +19,14 @@ STAGE_LOW = 65.0             # bottom face to table with Z at its low end [C]; Z
 TRAVEL = 6.5                 # X and Y travel is +/- 6.5 [C]
 Z_TRAVEL = 10.0
 STAGE_LOAD = 19.2            # N (2 kgf): load of the stage, at the centre of the table [C]. No limit is given for a tilt moment.
+# End of the X thimble and of the Y thimble, measured from the face of its slide, along the micrometer:
+# (X, Y). The sources do not agree:
+#   [C] 23 from the table edge. A top-view photograph of the seller gives 22 to 24.
+#   [H] 25.95 and 25.94.
+# Measure the real stage (README, section 5, checks 8 and 9) and put the two values here.
+# Only B5 changes with these values: the motors and the mounts have fixed positions on the stage.
+THIMBLE_OUT = (23.0, 23.0)
+THIMBLE_OUT_RANGE = (21.0, 26.4)         # the design is checked for this range
 
 # --- Heights in the stepper [S] ---
 PIN_D = 2.0                              # steel dowel pins 2 x 8. The chip lies on three of them: no plastic below the chip
@@ -50,7 +58,11 @@ MOTOR_SCREW = 3.8            # holes for the M3 motor screws: the motor can move
 HEAD = 3.0                   # head of an M3 socket head screw
 
 # --- Couplings [E]: two thin webs make a coupling that bends but does not twist ---
-COUPLING_LEN = 22.0          # thimble end to motor face, X and Y. The shaft is 21 at most.
+MOTOR_OUT = 47.95            # face of the slide to the front face of the motor, X and Y. The shaft is 21 at most:
+                             # its tip is then 0.55 from a thimble end at 26.4.
+WEB_GAP = 19.76              # motor face to the web of the thimble half. Nearer to the stage, the rim of the Y coupling
+                             # touches the X L-stop at the end of the Y travel. The hub of B5 goes from this web to
+                             # the knurl of the thimble: only the length of this hub changes with THIMBLE_OUT.
 WEB_T = 0.6                  # web thickness: 3 layers of 0.2
 LINK = 3.0                   # width of each of the 6 links of a web
 RIM_IN = 14.0                # radius where the links join the rim
@@ -60,8 +72,6 @@ LUG_D = 5.6
 SHAFT_HUB = 13.0             # hub on the motor shaft, diameter
 SHAFT_HUB_LEN = 9.5
 HUB_START = BOSS_H + 1.0     # 3.0: motor face to the web of the shaft half. The web is inside the plate hole.
-WEB_A = 2.24                 # the web of the thimble half is this far beyond the thimble end. Nearer to the stage,
-                             # the rim of the Y coupling touches the X L-stop at the end of the Y travel.
 THIMBLE_BORE = 13.4          # the knurl is 13.25
 COLLET = 9.0                 # length of the collet fingers
 COLLET_D = (16.6, 18.4)      # finger diameter 8 mm from the tip, and at the tip: the fingers get wider to the tip

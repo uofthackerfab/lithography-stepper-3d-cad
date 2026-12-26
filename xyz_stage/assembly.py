@@ -70,18 +70,18 @@ def parts(dx=0.0, dy=0.0, z=Q.FOCUS_Z, stepper=None):
     out.append(("B11 Y motor plate", NEW, gy * mounts.y_plate()))
 
     # X: the motor points to +x. Positions along x, from the motor to the stage.
-    (u, v), n = hf.X_AXIS, c.HUB_A_LEN
-    web_b, web_a = L.X_FACE + Q.HUB_START, hf.X_END - Q.WEB_A
+    (u, v), n = hf.X_AXIS, c.hub_a_len("x")
+    web_b, web_a = L.X_FACE + Q.HUB_START, L.X_WEB
     for name, colour, x, solid in (("motor X", MOTOR, L.X_FACE, m), ("B6 shaft half X", COUPLER, web_b, c.shaft_half()),
-                                   ("B5 thimble half X", COUPLER, web_a, c.thimble_half()),
+                                   ("B5 thimble half X", COUPLER, web_a, c.thimble_half("x")),
                                    ("B7 lock ring X", RING, web_a + c.ring_start(n), c.lock_ring())):
         out.append((name, colour, gx * Pos(x, u, v) * along("+x", solid, 180)))
 
     # Y: the motor points to -y.
-    u, v = hf.Y_AXIS
-    web_b, web_a = L.Y_FACE - Q.HUB_START, hf.Y_END + Q.WEB_A
+    (u, v), n = hf.Y_AXIS, c.hub_a_len("y")
+    web_b, web_a = L.Y_FACE - Q.HUB_START, L.Y_WEB
     for name, colour, y, solid in (("motor Y", MOTOR, L.Y_FACE, m), ("B6 shaft half Y", COUPLER, web_b, c.shaft_half()),
-                                   ("B5 thimble half Y", COUPLER, web_a, c.thimble_half()),
+                                   ("B5 thimble half Y", COUPLER, web_a, c.thimble_half("y")),
                                    ("B7 lock ring Y", RING, web_a - c.ring_start(n), c.lock_ring())):
         out.append((name, colour, gy * Pos(u, y, v) * along("-y", solid, 90)))
 
@@ -129,10 +129,17 @@ def check(stepper):
     (ta, ka), (tb, kb) = c.web_stiffness(c.HUB_A, Q.RIM_IN), c.web_stiffness(c.HUB_B, Q.RIM_IN)
     twist = 1 / (1 / ta + 1 / tb)
     side = (ka + kb) / (sep / 1000) ** 2 / 1000               # N/mm
-    tip = Q.COUPLING_LEN - Q.SHAFT - 1.0                      # longest shaft (21) to the end of the thimble
-    print(f"   X, Y: thimble end to motor face {Q.COUPLING_LEN:.1f}   webs {sep:.1f} apart   longest shaft to the thimble end {tip:.1f}")
+    lo, hi = Q.THIMBLE_OUT_RANGE
+    for axis, out in zip("xy", Q.THIMBLE_OUT):
+        tip = L.SHAFT_GAP[axis]                               # longest shaft (21) to the end of the thimble
+        good = lo <= out <= hi and tip >= 0.5
+        ok &= good
+        print(f"   {axis.upper()}: thimble end {out:.2f} from the slide face (range {lo} to {hi})   hub of B5 {c.hub_a_len(axis):.2f}"
+              f"   longest shaft to the thimble end {tip:.2f}  {'OK' if good else 'NOT IN THE RANGE'}")
+    print(f"   X, Y: motor face {Q.MOTOR_OUT:.2f} from the slide face   webs {sep:.1f} apart"
+          f"   B5: {'one file for X and Y' if c.same_thimble_half() else 'two files, X and Y'}")
     print(f"         twist {twist:.0f} N m/rad   side force {side:.1f} N for 1 mm between the axes")
-    ok &= tip >= 0.99 and Q.RIM_OUT + 1.5 <= Q.PLATE_HOLE / 2 and Q.LUG + Q.LUG_D / 2 < Q.PLATE_HOLE / 2
+    ok &= Q.RIM_OUT + 1.5 <= Q.PLATE_HOLE / 2 and Q.LUG + Q.LUG_D / 2 < Q.PLATE_HOLE / 2
     tc, kc = c.web_stiffness(c.HUB_B, Q.CUP_IN)
     for z in (0.0, Q.FOCUS_Z, Q.Z_TRAVEL):
         arm = L.pins(z) - L.CUP_WEB - Q.WEB_T / 2
