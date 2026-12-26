@@ -86,6 +86,8 @@ Folder: https://github.com/0x23/MicroManipulatorStepper/tree/main/construction/v
 | `tools/rod_sharpener/BladeCarrier.stl` | 1 | Tool |
 | `tools/rod_sharpener/RodGuide.stl` | 1 | Tool. A different file from the other `RodGuide.stl`. |
 
+The folder [`rod_tools/`](../rod_tools/README.md) has new versions of all the `tools/` files above and of the rubber band collet, for a 0.2 mm nozzle and PETG. They include sliced plates and [instructions](../rod_tools/INSTRUCTIONS.md). The new ball press does not use the ball alignment discs (part 11). The new tools are not tested yet.
+
 One more file is in a different repository:
 
 | File | Qty | Function |
