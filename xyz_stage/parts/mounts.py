@@ -7,6 +7,10 @@ The mounts use the threaded holes that the locks leave free:
                and on the end face of the Z wall: 2 x M2.5 (holes of the Z lock plate)
 The saddle holds the Y motor and the Z motor. No printed part is between a micrometer and its slide.
 
+Hole positions: [H] = Hacker Fab model, [F] = factory model SELN LD40-LM (refer to params.py).
+The two sources agree on the holes of B3 (0.05) and on the M3 hole of B4 (0.00).
+They do not agree on the two holes in the Z wall: 18.0 apart [F], 16.0 apart [H]. B4 has slots there: it fits the two.
+
 Screw access. A hex key must go straight into each screw:
   X motor   Attach it to B3 on the bench. One key hole goes through the second web. Then put B3 on the stage.
   Y motor   Attach it to its plate B11 on the bench. Then attach B11 to the saddle with three screws from the front.
@@ -15,7 +19,9 @@ Screw access. A hex key must go straight into each screw:
 Coordinates: frame H (refer to hf.py), as drawn in the file. B3 moves with group "x", B4 with group "y".
 Each motor plate has a large centre hole and 3.8 mm screw holes: the motor can move 0.4 mm in its plate.
 """
-from build123d import Rot
+import math
+
+from build123d import Pos, Rot
 
 from cad.shapes import box, cone, cyl, prism_z
 
@@ -30,7 +36,9 @@ SINK = (Q.M25_HEAD - Q.M25_HOLE) / 2         # depth of a 90 degree countersink
 
 # --- B3 ---
 X_PRINT = (0, 0, 0)          # the shelf is on the bed. No support: the slicer makes one bridge of 26 mm below the foot.
-X_HOLES = ((11.64, -1.06), (-6.26, -1.06))   # (y, z) of the two M2.5 holes, 7 deep [H]
+# (y, z) of the two M2.5 holes, 7 deep. [H] (11.64, -1.06) and (-6.26, -1.06): 17.9 apart.
+# [F] (11.69, -1.01) and (-6.31, -1.01): 18.0 apart. These are the mean values: each source is 0.03 away.
+X_HOLES = ((11.66, -1.03), (-6.29, -1.03))
 FOOT_T = 6.0                 # an M2.5 x 10 countersunk screw then enters the slide by 4
 X_Y0, X_Y1 = -13.3, 21.1     # the foot. The X micrometer holder is at y = 22.6.
 WEB_T = 4.0                  # two webs, one at each end of the foot
@@ -44,8 +52,15 @@ KEY = 4.5                    # hole for a 2.5 mm hex key
 
 # --- B4 ---
 S_PRINT = (180, 0, 0)        # upside down: the top face is on the bed. No support.
-S_M3 = (3.82, 7.49)          # (y, z) of the M3 hole in the top slide, 5 deep [H]
-S_M25 = ((6.57, 22.04), (6.57, 38.04))       # (y, z) of the two M2.5 holes in the Z wall, 3 deep [H]
+S_M3 = (3.82, 7.49)          # (y, z) of the M3 hole in the top slide, 5 deep [H]. [F]: the same, at the centre of the slide.
+# (y, z) of the two M2.5 holes in the end face of the Z wall: lower, upper. The sources do not agree.
+Z_HOLES_F = ((5.82, 19.99), (5.82, 37.99))   # [F] 18.0 apart, 37.0 and 55.0 above the bottom face of the stage
+Z_HOLES_H = ((6.57, 22.04), (6.57, 38.04))   # [H] 16.0 apart, 3 deep, 39.05 and 55.05 above the bottom face
+BASE_TOP = 17.5              # below this height the back wall touches the top slide and the base of the Z stage.
+                             # The Z slide comes down to 18.29 [F], 18.49 [H].
+PAD = (4.0, 9.2, 41.0)       # the strip touches the end face of the Z wall here: y range, top.
+                             # The wall face is y 3.82 to 9.32 [F], 4.32 to 8.82 [H], up to z 41.5.
+                             # The Z slide moves at y < 3.32 and the edge of the table moves above z 42.0: no contact.
 TOP = 44.6                   # top face. The chip frame is 1.0 above it when Z is at its low end.
 LOW = 4.0                    # the X mount moves below this height
 LOW_X = 5.7                  # above the lock ring of the X coupling
@@ -80,6 +95,25 @@ def _plate_holes(axis, a0, a1, u, v, centre):
 def _m25(x_head, x_end, y, z):
     """Hole for an M2.5 countersunk screw along x. The head is at x_head."""
     return cyl("x", Q.M25_HOLE, x_head, x_end, y, z) + cone("x", Q.M25_HEAD, Q.M25_HOLE, x_head, x_head + SINK, y, z)
+
+
+def _m25_slot(x_head, x_end, p, q, back):
+    """Slot for an M2.5 countersunk screw along x. The screw can be at p, at q, or between them: (y, z).
+
+    The head is at x_head. The slot for the head and the key goes on to x = back.
+    The cone of the head touches the two long sides of the slot: the screw holds the part across the slot.
+    """
+    (y0, z0), (y1, z1) = p, q
+    n = math.hypot(y1 - y0, z1 - z0)
+    r, big = Q.M25_HOLE / 2, Q.M25_HEAD / 2
+
+    def obround(d, a0, a1):
+        return cyl("x", d, a0, a1) + cyl("x", d, a0, a1, n, 0) + box(a0, a1, 0, n, -d / 2, d / 2)
+
+    cut = obround(Q.M25_HOLE, x_head, x_end) + obround(5.6, back, x_head)
+    cut += cone("x", Q.M25_HEAD, Q.M25_HOLE, x_head, x_head + SINK) + cone("x", Q.M25_HEAD, Q.M25_HOLE, x_head, x_head + SINK, n, 0)
+    cut += prism_y([(x_head, -big), (x_head, big), (x_head + SINK, r), (x_head + SINK, -r)], 0, n)
+    return Pos(0, y0, z0) * Rot(math.degrees(math.atan2(z1 - z0, y1 - y0)), 0, 0) * cut
 
 
 def x_mount():
@@ -120,8 +154,8 @@ def saddle():
     y0, y1 = Y_BEAM
     # Back wall, with the faces that touch the stage.
     part = box(BACK, FACE - 1.0, -16.2, 9.2, LOW, TOP)                 # 1 mm away from the Z table, which moves
-    part += box(FACE - 1.0, FACE, -16.2, 9.2, LOW, 17.9)               # on the top slide and on the Z base
-    part += box(-25.52, FACE, 4.0, 9.2, 17.9, TOP)                     # strip on the end face of the Z wall
+    part += box(FACE - 1.0, FACE, -16.2, 9.2, LOW, BASE_TOP)           # on the top slide and on the Z base
+    part += box(FACE - 1.0, FACE, PAD[0], PAD[1], BASE_TOP, PAD[2])    # strip on the end face of the Z wall
     # Block around the Z micrometer, to the +y face of the stage.
     part += box(-40.0, -26.4, 9.2, y1, LOW_X, TOP)
     part += box(BACK, -26.4, 9.2, y0, LOW, LOW_X)
@@ -157,9 +191,11 @@ def saddle():
     part -= cyl("x", SLOT, -40.0, -26.4, zy, zz) + box(-40.0, -26.4, zy - SLOT / 2, zy + SLOT / 2, LOW - 1.0, zz)
     # M3 x 8 into the top slide: 4 mm of plastic below the head.
     part -= cyl("x", Q.MOTOR_SCREW - 0.4, FACE - 4.0, FACE, *S_M3) + cyl("x", 6.5, BACK, FACE - 4.0, *S_M3)
-    # 2 x M2.5 x 6 countersunk into the Z wall, through the strip.
-    for hy, hz in S_M25:
-        part -= _m25(-25.52, FACE, hy, hz) + cyl("x", 5.6, -40.0, -25.52, hy, hz)
+    # 2 x M2.5 x 6 countersunk into the Z wall, through the strip. Each hole is a slot from its [F] position
+    # to its [H] position. The upper slot is 0.75 long and almost level: it sets the height of the saddle.
+    # The lower slot is 2.2 long and almost upright: it sets the position to the left and right.
+    for p, q in zip(Z_HOLES_F, Z_HOLES_H):
+        part -= _m25_slot(-25.52, FACE, p, q, -40.0)
     return part
 
 

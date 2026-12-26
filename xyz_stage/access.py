@@ -34,6 +34,7 @@ KEYS = {1.5: (45.0, 14.0), 2.0: (50.0, 16.0), 2.5: (56.0, 18.0)}     # L keys, I
 IN = 2.0                      # the key goes this far into the socket
 SWING = 70                    # degrees that the handle must turn. A hex key needs 60.
 BASE_FLANGE = 6.0             # the corner holes of the stage base go through a flange of this thickness [H]
+BASE_STEP = 2.5               # factory model [F]: 3.5 mm hole, then a flat step of 6.5 mm at this height, for a socket head
 BOXES = {}                    # bounding boxes of the fixed parts: they are slow to calculate
 
 
@@ -168,8 +169,9 @@ def main():
         key(f"B3 foot screw at y {hy:.1f}", gx, "x", -1, (mounts.FACE - mounts.FOOT_T, hy, hz), 1.5, stage + xg)
     # Saddle: the X group is on.
     key("Saddle, M3 screw", gy, "x", -1, (mounts.FACE - 4.0 - HEAD[1], *mounts.S_M3), 2.5, stage + xg + saddle)
-    for hy, hz in mounts.S_M25:
-        key(f"Saddle, M2.5 screw at z {hz:.1f}", gy, "x", -1, (-25.6, hy, hz), 1.5, stage + xg + saddle)
+    for source, holes in (("F", mounts.Z_HOLES_F), ("H", mounts.Z_HOLES_H)):     # the two ends of each slot
+        for hy, hz in holes:
+            key(f"Saddle, M2.5 screw at z {hz:.1f} [{source}]", gy, "x", -1, (-25.6, hy, hz), 1.5, stage + xg + saddle)
     # Z motor: the tube and the cup are there. The X motor is in front of one screw: the short arm goes in there.
     (y, z), x0 = hf.Z_AXIS, L.Z_FACE + Q.PLATE_T + HEAD[1]
     there = stage + xg + saddle + tube + pick("B9 Z cup", "B7 lock ring Z", "motor Z")
@@ -197,6 +199,8 @@ def main():
         upper = [(n, s) for n, _, s in B.parts(dx, dy, 0.0, stepper=[]) if n.startswith("stage:") and "bottom slide" not in n]
         key(f"From above, hole x {sx * h:+.0f} y {sy * h:+.0f}, upper slides at the {where} end", here, "z", 1,
             (sx * h, sy * h, top), 2.0, upper)
+        key(f"From above, hole x {sx * h:+.0f} y {sy * h:+.0f}, socket head on a flat step", here, "z", 1,
+            (sx * h, sy * h, Q.RISER_TOP + BASE_STEP + HEAD[1]), 2.5, upper)
         tight = touch(cyl("z", 5.5, top, top + 60.0, sx * h, sy * h), upper)
         print(f"         a 5.5 mm screw head goes straight down: {'yes' if not tight else 'no, tilt the screw (' + tight[0] + ')'}")
     BOXES.clear()

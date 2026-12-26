@@ -12,6 +12,9 @@ Z:       the thimble moves 10 mm along its axis. A tube on the thimble (B8) has 
          The pins slide in three slots of a cup (B9) on the motor shaft. The cup has one web.
 All:     a collet with a lock ring (B7) holds the part on the knurl of the thimble. It centres itself.
          No set screw touches the thimble.
+         The end face of the thimble stops on a floor in the bore. The sources agree on the position of that
+         end face. They do not agree on the cap behind it (8.0 x 3.25 [H], 9.0 x 4.0 [F]): the bore is
+         13.4 down to the floor, thus the size of the cap is not important.
 """
 import math
 
@@ -37,7 +40,10 @@ SET_Z = 5.5                                     # height of the set screw: 2.5 a
 ROUND = 2.0                                     # the bore is round up to here: the shaft has no flat near the motor
 RING_PUSH = 1.1                                 # push the ring this far after it touches: the fingers close 0.12 on the radius
 PIN_IN = Q.PIN_TIP - Q.PIN_LEN                  # 8.5: inner end of a pin
-CAP_BORE = 9.0                                  # for the end cap of the thimble (8.0). The shaft tip goes in too.
+TIP_BORE = 6.0                                  # for the tip of the motor shaft (5.0)
+TIP_IN = Q.SHAFT + 1.0 - Q.WEB_GAP + 0.5        # 1.74: the longest shaft goes 1.24 into the thimble half
+FLOOR = 1.0                                     # smallest thickness of the floor between the shaft tip and the thimble
+VENT = 2.0                                      # hole in the floor of the Z tube
 GAUGE = Q.HUB_START - Q.BOSS_H                  # 1.0: distance from the boss of the motor to the hub
 Z_SLIT = 11.0                                   # slits of the Z tube
 
@@ -133,8 +139,11 @@ def thimble_half(axis="x"):
     for x, y in _lug_xy():
         part += cyl("z", Q.LUG_D, 0, RING_A, x, y)
     part += cyl("z", 2 * HUB_A, 0, RING_A) + _collet(0, n)
-    stop = L.WEB_A[axis] + hf.CAP                                     # the flat end face of the thimble stops here
-    part -= cyl("z", CAP_BORE, 0, stop) + cyl("z", Q.THIMBLE_BORE, stop, n) + _slits(n)
+    end = L.WEB_A[axis]                                               # the end face of the thimble stops here, on the floor
+    part -= cyl("z", Q.THIMBLE_BORE, end, n) + _slits(n)
+    # Below the floor: a bore for the shaft tip. If the thimble end is too near for a floor, the bore goes
+    # through and the thimble stops on the ring around it.
+    part -= cyl("z", TIP_BORE, 0, TIP_IN if end - TIP_IN >= FLOOR else end)
     for x, y in _lug_xy():
         part -= cyl("z", Q.M2_HOLE, 0, RING_A, x, y)
         part -= hexagon("z", RING_A - NUT_POCKET, RING_A, x, y, af=Q.M2_NUT)
@@ -181,13 +190,16 @@ def ring_start_z(n):
 def z_tube():
     """B8. Disc with three pin holes at the bed, then the tube, then the collet for the Z thimble."""
     n = L.TUBE_LEN
-    end = Q.DISC_T - L.DISC                       # the thimble end is here, from the bed (45.3)
+    end = Q.DISC_T - L.DISC                       # the thimble end is here, from the bed (41.3)
     knurl = end + hf.KNURL[0]
     part = cyl("z", Q.DISC_D, 0, Q.DISC_T) + cyl("z", Q.TUBE_D, Q.DISC_T, knurl)
     part += _collet(knurl, n, reverse=True)
-    stop = end + hf.CAP                           # the flat end face of the thimble stops here
-    # The shaft tip goes into the 10 mm bore. The slits are longer than the cone: the thin wall below it is the hinge.
-    part -= cyl("z", 10.0, 0, stop) + cyl("z", Q.THIMBLE_BORE, stop, n) + _slits(n, Z_SLIT)
+    # The end face of the thimble stops on a floor at `end`. Below the floor the bore closes with a 45 degree
+    # cone: it prints without support. The shaft tip goes into the 10 mm bore at the disc.
+    # The slits are longer than the cone of the collet: the thin wall below it is the hinge.
+    part -= cyl("z", 10.0, 0, end - FLOOR - 4.0) + cone("z", 10.0, VENT, end - FLOOR - 4.0, end - FLOOR)
+    part -= cyl("z", VENT, end - FLOOR, end)
+    part -= cyl("z", Q.THIMBLE_BORE, end, n) + _slits(n, Z_SLIT)
     for a in PIN_ANGLES:
         part -= Rot(0, 0, a) * cyl("x", Q.PIN_D - 0.05, PIN_IN - 0.1, Q.DISC_D / 2 + 0.1, 0, Q.DISC_T / 2)
     return part

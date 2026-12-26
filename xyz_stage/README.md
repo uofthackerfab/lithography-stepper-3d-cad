@@ -42,11 +42,13 @@ Checked in CAD (`uv run --with pyvista python -m xyz_stage.assembly` and `uv run
 - The chip surface is at the focus of the objective with Z at 7 of 10 mm. The frame can be 7 mm lower or 3 mm higher than its drawing.
 - No part touches another part at 19 positions of the stage (all corners of X and Y, the two ends of Z).
 - The sources do not agree on the position of the X and Y thimbles (refer to "Not checked"). All checks in this list pass
-  with the thimble ends at 21.0, 22.0, 23.0, 25.95 and 26.4 mm from their slides, and with different values for X and Y (23.0 and 25.0).
+  with the thimble ends at 21.0, 23.0 and 26.4 mm from their slides, and with different values for X and Y (23.0 and 25.0).
 - The pins of the Z drive stay in their slots for the full Z travel. This is also correct if the Z thimble moves 9.0 to 10.5 mm (expected: 10.0).
 - Each part can go to its position in the order of section 6.
 - An L key goes into each screw, and its handle can turn 70° or more (a hex key needs 60°). One screw of the Z motor needs the short arm of the key.
 - A finger can get to each lock ring. The key can get to the set screw of each coupling.
+- No part touches a lock ring in its tight position. This is correct for a thimble of 13.25 mm and for a thimble of 13.0 mm:
+  on the smaller thimble the ring goes 1.1 mm farther.
 - All four sides of each motor are free for its leads.
 - The load of the motors, mounts and couplings on the slides. The catalogue load of the stage is 19.2 N (about 2 kg) at the centre of the table.
 
@@ -58,22 +60,37 @@ Checked in CAD (`uv run --with pyvista python -m xyz_stage.assembly` and `uv run
   The edge of the table is 20 mm from the centre. Thus the tilt moment is less than that of the catalogue load at the edge of the table.
   The margin on the lower slide is small. Printed parts are calculated as solid PETG: real prints are lighter.
 
+Checked on the factory CAD model of the stage, SELN LD40-LM, thin type (`uv run python -m xyz_stage.factory`, section 11):
+
+- Height 65.0 mm. The ends of the X and Y thimbles are 23.0 mm from their slides. The end of the Z thimble is 45.5 mm from the top slide.
+- The axes of the three micrometers are 0.1 mm or less from the positions that the design uses.
+- The two holes of B3 and the M3 hole of B4 are 0.05 mm or less from the lock screws of the factory model.
+- The two lock screws in the Z column are 18.0 mm apart. In the Hacker Fab model they are 16.0 mm apart.
+  B4 has two slots: each goes from the position in the factory model to the position in the Hacker Fab model.
+- B3 and B4 touch the factory model only on their contact faces. B4 is 0.7 mm from the Z slide, which moves.
+
 Checked in the data of the manufacturers (read 2026-12-25):
 
 - Motor 17HS08-1004S (StepperOnline): four leads of 400 mm, the lead colours of each coil, 1.0 A, shaft and body dimensions.
 - Driver TMC2209 (BigTreeTech): 8 microsteps with no jumpers. RMS current = Vref ÷ 1.41. Factory setting: about 1.2 V.
-- Stage (catalogue drawing): the base has four holes for M3 countersunk screws. The Z thimble is 45.5 mm out at the low end of Z.
+- Stage (catalogue drawing): the base has four holes for M3 countersunk screws. The factory model shows a flat step for socket head screws (check 13). The Z thimble is 45.5 mm out at the low end of Z.
   The X and Y thimbles are 23 mm out from the edge of the table.
 - The parts list of the project has the Arduino, the CNC Shield V3, four TMC2209 V1.3, the 12 V supply, jumper wires, and all screws, nuts and pins.
 
 Not checked. These are the risks:
 
-- No real LD40-LM was measured. All stage dimensions are from the catalogue drawing and from the Hacker Fab CAD model of the stage.
-  Do the checks in section 5 when the stage arrives, before parts B3 to B11 are printed.
-- The two sources do not agree on one dimension: the end of the X and Y thimbles is 23 mm from the stage in the catalogue drawing,
-  and 26 mm in the CAD model. A top-view photograph of the seller gives 22 to 24 mm. Seven other dimensions agree.
-  The design uses 23.0 mm and accepts 21.0 to 26.4 mm: only the hub length of B5 changes (checks 8 and 9 of section 5).
-- The mounts use the threaded holes of the three stage locks. Their thread (M2.5, M3) and depth are from the CAD model, not from a real stage.
+- No real LD40-LM was measured. The stage dimensions are from three sources: the catalogue drawing, the factory CAD model
+  and the Hacker Fab CAD model (section 11). Do the checks in section 5 when the stage arrives.
+- The sources do not agree on three items:
+  - The end of the X and Y thimbles is 23 mm from the stage in the catalogue drawing and in the factory model,
+    and 26 mm in the Hacker Fab model. A top-view photograph of the seller gives 22 to 24 mm.
+    The design uses 23.0 mm and accepts 21.0 to 26.4 mm: only the hub length of B5 changes (checks 8 and 9 of section 5).
+  - The two lock holes in the Z column are 18.0 mm apart in the factory model and 16.0 mm apart in the Hacker Fab model.
+    The photographs of the seller agree better with the factory model (estimate). B4 accepts the two patterns (check 20).
+  - The thimble has a knurl of 13.0 mm and an end cap of 9.0 mm in the factory model, 13.25 mm and 8.0 mm in the Hacker Fab model.
+    The collets accept the two: the bore is 13.4 mm, the lock ring closes it, and the thimble stops on its end face (checks 1 and 2).
+- The mounts use the threaded holes of the three stage locks. Their thread (M2.5, M3) and depth are from the Hacker Fab model, not from a real stage.
+  The factory model shows the lock screws, not the threads. Their heads are 4.5 and 5.0 mm, the sizes of M2.5 screws. The stud of the lock knob is 3.0 mm.
 - The maker of the stage gives no limit for a tilt moment. The limit in the table above (the catalogue load at the edge of the table) is an assumption.
   Do the load test in section 5 when the stage arrives.
 - No part is printed or tested. The stiffness and lost-motion values in section 9 are estimates. A fit can make a second print of a small part necessary.
@@ -107,7 +124,7 @@ Not checked. These are the risks:
 | Jumper wires with a female end, 12 | Solder one to each motor lead. The female end goes on a pin of the shield. |
 | Soldering iron, solder, tape, multimeter | Motor leads, Vref of the drivers, polarity of the 12 V supply |
 | M3 kit (550 pieces) | 13 × M3 × 8 (12 for the motors, 1 for the saddle), 3 × M3 × 12 (plate of the Y motor), 6 × M3 nut |
-| M3 × 12 countersunk (100 pieces) | 3, stage to the riser |
+| M3 × 12 countersunk (100 pieces) | 3, stage to the riser. If the base holes have a flat step: 3 × M3 × 10 socket head from the M3 kit. |
 | M3 × 6 set screws (100 pieces) | 4: three motor shafts, one chip frame |
 | M2.5 countersunk kit, 4 to 12 mm | 2 × M2.5 × 10 for the X mount, 2 × M2.5 × 6 for the saddle. Design A needs 8 of the 250. |
 | M2 socket head screws (300 pieces) and M2 nuts | 6 × M2 × 12 and 6 nuts: they join the halves of the two couplings |
@@ -146,12 +163,16 @@ Material: PETG, 0.4 mm nozzle, layer height 0.2 mm.
 - B1 has a window in its right wall, 28 × 12 mm. A hex key or tweezers go through it to the screw position at the right rear.
 - B3: the slicer makes one bridge of 26 mm below the foot. This is correct.
 - B4 prints upside down. Its two beams are hollow: each has one small hole in a side wall.
+- B4 has two slots for the M2.5 screws of the Z column. The upper slot is 0.75 mm long and the lower slot is 2.2 mm long.
 - B1 and B2 can be printed now. They depend only on catalogue dimensions (base holes 32 × 32, table 40 × 40, height 65 mm).
-- Print B3 to B11 after the checks in section 5.
+- B3 to B11 use dimensions of the stage. The sequence with no risk: print them after the checks in section 5.
+  A print before the checks has a small risk. The factory model and the Hacker Fab model agree on these dimensions,
+  or the parts accept the values of the two models. The exception is the hub length of B5 (checks 8 and 9).
 - B3, B4, B6, B9 and B11 are for the 17HS08-1004S motor. A different motor needs other files: change the motor values in `params.py`.
 - The motor plates are 6 mm thick. Do not make them thinner: the motor screws then go too far into the motor.
 - Print one B5 and one B7 first. Do the fit test in step 4 of section 6 before the other parts are printed.
-- The file of B5 is for thimble ends at 23.0 mm (checks 8 and 9). Build B5 again with the measured values before it is printed.
+- The file of B5 is for thimble ends at 23.0 mm: the value of the catalogue drawing and of the factory model.
+  If check 8 or check 9 gives a different value, build B5 again with the measured values.
   If the X value and the Y value are not the same, the build writes two files, `B5_coupling_thimble_half_x` and `B5_coupling_thimble_half_y`: print one of each.
 - The three steel pins of B8 go in holes of 1.95 mm. If the pins do not go in, open the holes with the pin vise and a 2 mm drill.
 
@@ -162,23 +183,23 @@ If a value is not in the range, change that value in `params.py`. Then build the
 
 | # | Measure | Expected | If different |
 |---|---|---|---|
-| 1 | Diameter of the knurled part of a thimble | 13.2 to 13.3 | Collet bore changes |
-| 2 | The thin end part of a thimble (the cap): length, diameter | Length 3.25 (3.0 to 3.5). Diameter 8.0: it must be less than 9.0. | The stop in the collets changes |
-| 3 | Length of the knurled part | 13 | Collet length changes |
+| 1 | Diameter of the knurled part of a thimble | 13.0 to 13.3 | Collet bore changes |
+| 2 | The end of a thimble: diameter of the thin end part (the cap). Is the end face flat? | 8.0 to 9.0. The end face is flat or a little round. | The floor in the collets changes |
+| 3 | Length of the knurled part | 12 to 13 | Collet length changes |
 | 4 | Top of the lowest (X) thimble above the surface | 16.5 to 17.5 | X motor plate moves |
 | 5 | Top of the middle (Y) thimble above the surface | 28.7 to 29.7 | Y motor plate moves |
 | 6 | Top of the highest (Z) thimble above the surface | 47.6 to 48.6 | Z motor plate moves |
 | 7 | Gap from the side face of the stage to the X thimble. Same for the Y thimble. | 4.9 (4.4 to 5.4) | Motor plate moves |
 | 8 | End of the X thimble to the nearest face of the middle slide, along the micrometer | 23.0 (21.0 to 26.4) | Hub of B5 changes. Refer to the text below the table. |
 | 9 | End of the Y thimble to the nearest face of the top slide, along the micrometer | 23.0 (21.0 to 26.4) | Hub of B5 changes. Refer to the text below the table. |
-| 10 | End of the Z thimble to the nearest face of the top slide, Z micrometer at its low end | 45.7 (45 to 46.5) | Z tube length changes |
+| 10 | End of the Z thimble to the nearest face of the top slide, Z micrometer at its low end | 45.5 to 45.7 (45 to 46.5) | Z tube length changes |
 | 11 | Turn the Z micrometer to its high end. Do check 10 again. | 10.0 less than at the low end (9.0 to 10.5) | The Z drive changes: the pins must stay in their slots |
 | 12 | Table above the surface, Z micrometer at its low end | 65 | Riser height changes |
-| 13 | The four corner holes of the base: through holes or threaded holes? | Through holes, 3.5 mm | Refer to step 3 of section 6 |
+| 13 | The four corner holes of the base: through holes or threaded holes? A cone or a flat step for the screw head? | Through holes, 3.5 mm. The catalogue shows a cone. The factory model shows a flat step, 6.5 mm. | Refer to step 3 of section 6 |
 | 14 | Motor shaft: length from the flat motor face (not from the round boss) to the tip | 19.0 to 21.0 | Coupling length changes |
 | 15 | Motor shaft: length of the flat, from the tip | 16 to 18 | No change is necessary |
 
-Checks 8 and 9: the catalogue drawing shows 23 mm and the CAD model shows 26 mm. The two values are in the range.
+Checks 8 and 9: the catalogue drawing and the factory model show 23 mm. The Hacker Fab model shows 26 mm. The two values are in the range.
 Put the two measured values in `THIMBLE_OUT` in `params.py` (X first, then Y) and build the parts again. Only B5 changes:
 the motors, the mounts and the webs of the couplings keep their positions. If a value is not in the range, the design must change.
 The position of the slides does not change these two values: each thimble moves with its slide.
@@ -187,16 +208,17 @@ Then remove the three locks (step 2 of section 6) and do these checks:
 
 | # | Check | Expected | If different |
 |---|---|---|---|
-| 16 | Middle slide, face at the thimble side of X: two small holes. Distance between them, height above the surface | 17.9 apart, 16.0 high | Foot of B3 changes |
+| 16 | Middle slide, face at the thimble side of X: two small holes. Distance between them, height above the surface | 17.9 to 18.0 apart, 16.0 high | Foot of B3 changes |
 | 17 | Put an M2.5 screw in each of these two holes by hand | It turns in easily, 5 turns or more | Screw size changes |
 | 18 | Top slide, same side: one hole. Height above the surface | 24.5 | Hole in B4 moves |
 | 19 | Put an M3 screw in this hole by hand | It turns in easily, 5 turns or more | Screw size changes |
-| 20 | Z column (the part that does not move with Z), same side: two small holes. Distance, height of the lower hole | 16.0 apart, 39.1 high | Strip of B4 changes |
+| 20 | Z column (the part that does not move with Z), same side: two small holes. Distance between them, height of the lower hole, distance to the side from the hole of check 18 | 18.0 apart, 37.0 high, 2.0 to the side (factory model). Or 16.0 apart, 39.1 high, 2.75 to the side (Hacker Fab model). | Slots of B4 change |
 | 21 | Put an M2.5 screw in each of these two holes by hand | It turns in easily, 3 turns or more | Screw size changes |
 | 22 | Middle slide: from the centre of the hole that is nearer to the X micrometer, to the near side of the X thimble (the knurl) | 15.8 (15.5 to 16.6) | The key for one foot screw goes beside the X motor. If the value is less, the foot of B3 changes |
 
 Names: the middle slide moves with X. The top slide moves with X and Y. The Z stage is on the top slide.
 Checks 16 to 21 are the most important: the two mounts hang on these five holes.
+Check 20: the two CAD models do not agree. The slots of B4 accept the two patterns, and each position between them.
 If a screw does not turn in easily, stop. Do not use force: the thread can be a different size.
 
 ### Load test
@@ -231,12 +253,12 @@ Tools: hex keys 1.5, 2 and 2.5 mm. The 2.5 mm key must have an L shape. Many scr
      3. Turn the X micrometer until the upper part is at its left end. The two holes at the right are then open. Put an M3 × 12 countersunk screw in each.
      4. Turn the X micrometer until the upper part is at its right end. The hole at the left front is then open. Put in the third screw.
      5. In the model, the edge of the slide is 2.5 mm from the centre of each hole. A screw head is 5.5 to 6 mm: tilt the screw to put it in. The 2 mm key goes in straight.
-     6. If the holes have a flat step and not a cone, use M3 × 10 socket head screws.
+     6. If the holes have a flat step and not a cone (the factory model shows this type), use M3 × 10 socket head screws and the 2.5 mm key.
    - Base with threaded holes: put 3 × M3 × 8 socket head screws up through B1, from inside the tube. Put the short arm of the 2.5 mm key in the screw.
      For the screw at the right rear, the long arm of the key goes out through the window.
    - The screw heads must be below the top face of the base. The middle slide moves 0.5 mm above it.
 4. Prepare these parts on the bench.
-   - Fit test: push a B5 on a thimble by hand. It must slide on freely and stop when the flat end face of the thimble touches the step in the bore. Remove it.
+   - Fit test: push a B5 on a thimble by hand. It must slide on freely and stop when the end of the thimble touches the floor of the bore. Remove it.
    - Lock rings: put a ring B7 on the collet of each B5. The end of the ring with the chamfer goes on first. Push the ring down to the thin part of the collet. It is loose there. Keep the third ring for step 8.
    - Couplings (two): put an M2 nut in each of the three pockets of B5. Put B6 on B5, rim on rim. Attach with 3 × M2 × 12 from the side of B6.
    - Z tube B8: push a dowel pin into each of the three holes in the disc. Stop when 4 mm of the pin is out of the disc. If a pin is loose, put one drop of superglue in the hole.
@@ -257,8 +279,8 @@ Tools: hex keys 1.5, 2 and 2.5 mm. The 2.5 mm key must have an L shape. Many scr
    - Hold it above the stage, 5 mm to the right of its position. The slot in the block must be above the Z micrometer. The hood is at the front, above the Y thimble.
    - Lower it. Then push it to the left, against the stage.
    - Put the M3 × 8 screw through the pocket in the back wall, into the top slide. Do not tighten.
-   - Put 2 × M2.5 × 6 countersunk screws through the thin strip, into the Z column.
-   - Tighten the three screws.
+   - Put 2 × M2.5 × 6 countersunk screws through the two slots in the thin strip, into the Z column.
+   - Tighten the M3 screw. Then tighten the two M2.5 screws.
 8. Z tube.
    - Put the third ring B7 on the Z thimble. The end with the chamfer goes on first. Push it to the stage as far as it goes.
    - Put B8 through the large hole of the Z motor plate, collet first. Push it on the Z thimble until it stops.
@@ -345,7 +367,7 @@ The goal is accuracy. The first version of design B copied the Hacker Fab layout
 |---|---|---|
 | Z coupler: a square sleeve (8.0) slid in a square hole (8.4). The motor turned about 3° before the thimble followed: about 8 µm of Z (estimate). The focus depth is about ± 3 µm (estimate). | Three steel pins on the thimble slide in three slots on the motor side. The clearance is 0.1 mm at a radius of 15 mm. | Lost motion about 0.5 µm (estimate) |
 | Rigid X and Y couplers. An offset between the motor and the micrometer bends the micrometer screw. A set screw pushed the shaft off centre. | Each coupling has two thin webs. A web is six straight links: it does not twist, but it bends easily. | Side force 1.6 N for each mm of offset (estimate). Twist: 0.03 µm of travel at a torque of 2 N·cm (estimate). |
-| The couplers were pressed on the knurl of the thimble. | A collet with a lock ring. It centres itself and comes off without force. A step in the bore gives a fixed depth. | No set screw on a thimble |
+| The couplers were pressed on the knurl of the thimble. | A collet with a lock ring. It centres itself and comes off without force. A floor in the bore gives a fixed depth. | No set screw on a thimble |
 | Printed plates, 3.8 to 4.5 mm thick, were between the stage and the micrometer holders and stops. Plastic creeps: the position of a micrometer drifts. | The mounts use the holes of the three stage locks. | No plastic between a micrometer and its slide |
 | Six screws of the stage guides were replaced with longer screws through printed tabs. | No such screw is touched. | The fit of the slides stays as the maker set it |
 | The weight of a motor bent its mount. With a rigid coupler, this force goes into the micrometer. | Box beams and plates at 90° to each other. The couplings take the rest. | Motor sag 0.02 to 0.05 mm (estimate). Side force on the micrometer less than 0.1 N. |
@@ -353,7 +375,7 @@ The goal is accuracy. The first version of design B copied the Hacker Fab layout
 | The stage base was on a flat printed face with four screws. This can bend the base. | Three pads, three screws. | The base cannot bend |
 | 13 new M2.5 screws | 4 screws from the M2.5 kit in stock | No screw to buy |
 
-Position of the X and Y thimbles: the catalogue drawing (23 mm) and the CAD model (26 mm) do not agree.
+Position of the X and Y thimbles: the catalogue drawing and the factory model (23 mm) do not agree with the Hacker Fab model (26 mm).
 An earlier version had couplings of a fixed length, made for 26 mm. With the thimbles at 23 mm, the couplings then touch B3, B4 and a stop of the stage.
 Now the motors and the two webs of each coupling have fixed positions on the slides. Only the hub of B5 goes to the thimble: its length comes from the measured value.
 
@@ -377,7 +399,9 @@ Why M2.5: it is the thread of the lock holes in the stage. The first version nee
 | `render.py` | Makes the pictures of the full stepper and of each printed part |
 | `build.py` | Writes the STL files |
 | `access.py` | Checks that each part can go to its position, that an L key can go into each screw and turn, and that a finger can get to each lock ring |
+| `factory.py` | Compares the design with the factory model of the stage. Says where to get the file. |
 | `vendor/full_design.step` | Hacker Fab model. Not in git. |
+| `vendor/seln_ld40_lm.stp` | Factory model of the stage (SELN LD40-LM). Not in git. |
 
 ```bash
 uv run python -m xyz_stage.build
@@ -389,6 +413,10 @@ uv run --with pyvista python -m xyz_stage.assembly
 
 ```bash
 uv run python -m xyz_stage.access
+```
+
+```bash
+uv run python -m xyz_stage.factory
 ```
 
 ```bash
@@ -415,9 +443,11 @@ uv run --with pyvista python -m xyz_stage.render
 ## 11. Sources
 
 - Catalogue drawing of the LD40-LM (page 18): <https://29563365.s21i.faiusr.com/61/ABUIABA9GAAg0tzwmwYoyfTw9Qc.pdf>
-- Hacker Fab CAD "XYZ Stage" (Onshape), used for the dimensions of the stage: <https://cad.onshape.com/documents/063eef6ab069a37e76b64c19/w/360bb32d9a47955784cca530/e/fcf33b779ad27577b4ad1dc7>
+- Factory CAD model of the stage, SELN LD40-LM, on 3Dfindit (CADENAS). Select the row LD40-LM, "M: Thin type". The download needs an account: <https://www.3dfindit.com/en/digitaltwin/ld-series?path=seln%2Fmanual_stages%2Fcross_roller_series%2Fld_asmtab.prj>
+- Hacker Fab CAD "XYZ Stage" (Onshape), used for the dimensions of the stage and for the collision check: <https://cad.onshape.com/documents/063eef6ab069a37e76b64c19/w/360bb32d9a47955784cca530/e/fcf33b779ad27577b4ad1dc7>
 - Reiser lab adapter plates for the LD40-LM: <https://reiserlab.org/Fly-Lab-Gear/miscellaneous/adapter>
 - Motor 17HS08-1004S, data of the manufacturer: <https://www.omc-stepperonline.com/nema-17-bipolar-1-8deg-16ncm-22-6oz-in-1a-3-7v-42x42x20mm-4-wires-17hs08-1004s>
 - Motor 17HS08-1004S, drawing of the manufacturer: <https://www.omc-stepperonline.com/image/catalog/dimensions/17HS08-1004S_Dimension.svg>
 
-The printed parts B1 to B11 contain no Hacker Fab geometry. The 3D viewer model (`step/design_b.glb`) and `vendor/` contain the stage model of Hacker Fab: they are not in git.
+The printed parts B1 to B11 contain no Hacker Fab geometry and no geometry of the factory model. The 3D viewer model (`step/design_b.glb`) and `vendor/` contain the stage model of Hacker Fab: they are not in git.
+The factory model has the licence CC BY-ND 4.0: it stays in `vendor/` and is not in git.

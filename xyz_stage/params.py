@@ -3,6 +3,7 @@
 Sources:
   [C] catalogue drawing of the stage maker (LD40-LM)
   [H] Hacker Fab CAD model "XYZ Stage", assembly FULL DESIGN (vendor/full_design.step)
+  [F] factory CAD model of the stage: SELN LD40-LM, thin type, from 3Dfindit (vendor/seln_ld40_lm.stp, not in git)
   [M] motor data of the manufacturer (StepperOnline 17HS08-1004S)
   [S] this stepper (cad/params.py, cad/assembly.py)
   [E] estimate
@@ -14,7 +15,8 @@ from cad.parts import chip_holder as old_holder
 # --- Stage ---
 TABLE = 40.0                 # table and body are 40 x 40 [C]
 GRID = 16.0                  # table: 9 x M3 on a 16 mm grid, depth 6 [C]
-BASE_HOLES = 32.0            # base: 4 holes for M3 countersunk screws on a 32 mm square [C]; 3.5 mm holes through a 6 mm flange [H]
+BASE_HOLES = 32.0            # base: 4 holes for M3 countersunk screws on a 32 mm square [C]; 3.5 mm holes through a 6 mm flange [H];
+                             # 3.5 mm holes with a flat step of 6.5 mm, 2.5 above the bottom face, for socket head screws [F]
 STAGE_LOW = 65.0             # bottom face to table with Z at its low end [C]; Z travel is 10
 TRAVEL = 6.5                 # X and Y travel is +/- 6.5 [C]
 Z_TRAVEL = 10.0
@@ -22,6 +24,7 @@ STAGE_LOAD = 19.2            # N (2 kgf): load of the stage, at the centre of th
 # End of the X thimble and of the Y thimble, measured from the face of its slide, along the micrometer:
 # (X, Y). The sources do not agree:
 #   [C] 23 from the table edge. A top-view photograph of the seller gives 22 to 24.
+#   [F] 23.00 and 23.00.
 #   [H] 25.95 and 25.94.
 # Measure the real stage (README, section 5, checks 8 and 9) and put the two values here.
 # Only B5 changes with these values: the motors and the mounts have fixed positions on the stage.
@@ -72,7 +75,7 @@ LUG_D = 5.6
 SHAFT_HUB = 13.0             # hub on the motor shaft, diameter
 SHAFT_HUB_LEN = 9.5
 HUB_START = BOSS_H + 1.0     # 3.0: motor face to the web of the shaft half. The web is inside the plate hole.
-THIMBLE_BORE = 13.4          # the knurl is 13.25
+THIMBLE_BORE = 13.4          # the knurl is 13.25 [H] or 13.0 [F]. The lock ring closes the fingers on the two sizes.
 COLLET = 9.0                 # length of the collet fingers
 COLLET_D = (16.6, 18.4)      # finger diameter 8 mm from the tip, and at the tip: the fingers get wider to the tip
 ROOT_D = 16.2                # diameter below the fingers: the lock ring is loose there

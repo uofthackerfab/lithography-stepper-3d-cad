@@ -56,8 +56,11 @@ X_END, Y_END = X_SLIDE - Q.THIMBLE_OUT[0], Y_SLIDE + Q.THIMBLE_OUT[1]      # thi
 Z_END = -58.89
 Z_RATIO = 1.0               # thimble travel for 1 mm of Z. Catalogue: 45.5 out at Z = 0; file: 36.9 at Z = 8.8 -> 0.98
 Z_DRAWN = 8.78              # Z position of the table in the file: table 73.78 above the bottom face, low end 65
-KNURL = (3.75, 16.75)       # the 13.25 mm knurled part of a thimble, measured from the thimble end
+KNURL = (3.75, 16.75)       # the 13.25 mm knurled part of a thimble, measured from the thimble end.
+                            # Factory model [F]: 13.0 mm, from 4.94 to 17.0. The collets hold from 5.75 to 14.75.
 CAP = 3.25                  # the end cap (8.0 mm) is this long. Then a flat face, 8.0 to 12.25, and a chamfer.
+                            # Factory model [F]: 9.0 mm, 4.0 long with a round end. No part uses this value:
+                            # the collets stop on the end face of the thimble.
 HF_PRINTED = {"x mount": "8.0", "y mount": "8.2", "z mount": "8.8", "xy coupler": "0", "z coupler": "8.7",
               "z sleeve": "8.5"}
 VOLUME = {"x mount": 7091, "y mount": 14605, "z mount": 22208}       # to make sure the file is the same one
