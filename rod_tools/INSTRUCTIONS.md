@@ -2,7 +2,7 @@
 
 Six brass rods, 72.0 mm long, with a cone and a ball seat on each end. These steps replace the [Stepwise guide](https://www.stepwisedocs.com/docs/projects/open-micro-manipulator-13/guides/precision-ball-joints-rods-manufacturing-process-73) for the tools in this folder. All six rods must have the same ball-to-ball distance. The exact distance matters less.
 
-**Status, Dec 31 2026: the fit gauge has been printed. A 2 mm rod would not enter the 2.15 hole and slides with some friction in 2.20, so the rod holes are now 2.20. The sharpener and press have not been used yet.** Correct this page as you go.
+**Status, Dec 31 2026: the fit gauge has been printed. A 2 mm rod would not enter the 2.15 hole and slides with some friction in 2.20, so the rod holes are now 2.20. The sharpener and press have not been used yet.** Correct this page as you go. For a normal batch after setup, use the short [user guide](USER_GUIDE.md).
 
 Make 8 to 12 rods. Some get used for setting up, and some will go wrong.
 
