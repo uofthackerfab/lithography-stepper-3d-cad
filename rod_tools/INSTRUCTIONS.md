@@ -2,7 +2,7 @@
 
 Six brass rods, 72.0 mm long, with a cone and a ball seat on each end. These steps replace the [Stepwise guide](https://www.stepwisedocs.com/docs/projects/open-micro-manipulator-13/guides/precision-ball-joints-rods-manufacturing-process-73) for the tools in this folder. All six rods must have the same ball-to-ball distance. The exact distance matters less.
 
-**Status, Dec 23 2026: the tools pass their CAD checks and slice without errors. They have not been printed or used yet.** Correct this page as you go.
+**Status, Dec 31 2026: the fit gauge has been printed. A 2 mm rod would not enter the 2.15 hole and slides with some friction in 2.20, so the rod holes are now 2.20. The sharpener and press have not been used yet.** Correct this page as you go.
 
 Make 8 to 12 rods. Some get used for setting up, and some will go wrong.
 
@@ -45,8 +45,9 @@ Wear eye protection when you cut rod, snap the blade and use the vise.
 
 - Push a rod through the seven holes of the fit gauge. The numbers are hundredths over 2 mm: `15` means 2.15.
 - Find the smallest hole that the rod slides through under its own weight.
-- If it is `10` or `15`, use the jigs as printed. If it is `05`, the jigs also work but are a little looser.
-- If it is `20` or more, run the 2 mm drill bit through the jig holes by hand. If a rod still sticks, rebuild with that size (see the README).
+- The tools are built for `20`, where the rod slides with some friction. If yours is smaller, the tools also work but are a little looser.
+- If it is `25` or more, run the 2 mm drill bit through the holes by hand. If a rod still sticks, rebuild with that size (see the README).
+- Jigs printed before Dec 31 2026 have 2.15 holes. Open them with the 2 mm drill bit, or print them again.
 - The blade slots show which slot width your blade enters. The sharpener takes blades of 0.4 to 0.6 mm.
 
 ### Step 3. Clean the rod holes

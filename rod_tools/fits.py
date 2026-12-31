@@ -2,7 +2,8 @@
 
 Every hole and slot size in jigs.py, sharpener.py and press.py comes from here.
 ROD_HOLE is the CAD diameter of a vertical hole that a 2.00 mm rod slides through without rattling.
-It is an estimate until the fit gauge is printed. To change it:  set ROD_HOLE=2.20  then run build.py.
+2.20 comes from the printed fit gauge (Dec 31): a rod would not enter 2.15 and slides with some friction in 2.20.
+To change it:  set ROD_HOLE=2.25  then run build.py.
 Units: mm. Print layer 0.10, so put every critical Z height on a multiple of 0.1.
 """
 import os
@@ -13,7 +14,7 @@ LAYER = 0.10
 LINE = 0.22
 
 ROD = 2.00
-ROD_HOLE = float(os.environ.get("ROD_HOLE", "2.15"))   # vertical hole, slides without rattle
+ROD_HOLE = float(os.environ.get("ROD_HOLE", "2.20"))   # vertical hole, slides without rattle
 SLIDE = 0.07                                           # real clearance wanted on diameter
 HOLE_BIAS = ROD_HOLE - ROD - SLIDE                     # how much under its CAD size a small hole prints
 

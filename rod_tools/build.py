@@ -1,6 +1,6 @@
 """Check every part, export STL and STEP, slice the plates.   python build.py [--no-slice]
 
-Another rod hole size (from the fit gauge):  PowerShell:  $env:ROD_HOLE='2.20'; python build.py
+Another rod hole size (from the fit gauge):  PowerShell:  $env:ROD_HOLE='2.25'; python build.py
 """
 import importlib, json, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
